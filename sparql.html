@@ -24,7 +24,7 @@ td code{white-space:nowrap}
 <p>賞の始まった年はこのデータに入っていません。ウィキデータに問い合わせて結びつけると、「歴史の長い賞ほどAIにどう向き合っているか」が見られます。</p>
 <p><button id="wd">賞の始まった年とAIの扱いを並べる</button> <span id="msg2" class="small" aria-live="polite"></span></p>
 <div class="scroll"><table id="out2"></table></div>
-<p class="small">検索の仕組みに Oxigraph（公開のソフト）を使い、外部のサイトから読み込みます。</p>
+<p class="small">検索の仕組みに、公開のソフト <a href="https://github.com/oxigraph/oxigraph">Oxigraph</a> 0.4.11（<a href="oxigraph/LICENSE-MIT.txt">MITライセンス</a>）を使っています。</p>
 <script type="module">
 const $ = id => document.getElementById(id);
 const P = 'PREFIX k: <https://sousaku-note.github.io/koubo-ai/vocab#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX schema: <http://schema.org/>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\n';
@@ -64,7 +64,7 @@ $('wd').onclick = async () => {
   } catch (e) { $('msg2').textContent = 'ウィキデータから受け取れませんでした。時間をおいて試してください。'; }
 };
 try {
-  const ox = await import('https://cdn.jsdelivr.net/npm/oxigraph@0.4.11/web.js');
+  const ox = await import('./oxigraph/web.js');
   await ox.default();
   store = new ox.Store();
   store.load(await (await fetch('koubo-ai.ttl')).text(), { format: 'text/turtle' });

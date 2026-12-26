@@ -28,6 +28,7 @@ AIを使って出せる公募を探したとき、規定の書き方も載って
 | 表計算ソフトで開く | `koubo-ai.csv` |
 | プログラムやほかのデータと組み合わせる | `koubo-ai.ttl`、`koubo-ai.jsonld` |
 | ブラウザでSPARQLを試す | `sparql.html` |
+| 検索の仕組み（Oxigraph 0.4.11、MITライセンス。別の作者のソフト） | `oxigraph/` |
 | 主催者として、AIの定めを要項に書く | `shusai.html`（要項に貼る文と、機械で読める形を作る） |
 
 公募1件ごとにURLがあります（例：https://sousaku-note.github.io/koubo-ai/item/a001 ）。開くと人が読めるページが出て、中に同じ内容のJSON-LDが入っています。
