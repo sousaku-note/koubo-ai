@@ -3,61 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="日本の公募・賞100件が、AIを使った応募をどう扱っているかを調べた一覧。使ってよい・補助だけ可・禁止・記載なしの4つでしぼり込めます。">
 <title>公募のAIルール一覧</title>
 <style>
-body{font-family:"Yu Gothic UI","Hiragino Sans",sans-serif;margin:0 auto;max-width:960px;padding:24px 16px;color:#222;background:#fff;line-height:1.7}
-h1{font-size:1.6rem;margin:0}
-.controls{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:end}
-label{font-size:.9rem}
-select,input[type=search]{display:block;font:inherit;padding:6px 8px;border:1px solid #888;border-radius:4px;max-width:100%}
-ul{list-style:none;padding:0;margin:0}
-li{border-top:1px solid #ccc;padding:16px 0}
-h2{font-size:1.1rem;margin:0 0 4px}
-.kbn{display:inline-block;padding:0 8px;border-radius:4px;font-size:.9rem;font-weight:bold;border:1px solid}
-.k0{color:#11603a}.k1{color:#7a4b00}.k2{color:#a11212}.k3{color:#444}
-p{margin:4px 0}
-.small{font-size:.85rem;color:#555}
-/* 分かったこと（図） */
-.sum{border:1px solid #ccc;border-radius:8px;padding:16px;margin:20px 0}
-.sum h2{font-size:1.15rem;margin:0 0 8px}
-.sum ul.find{list-style:disc;padding-left:1.4em;margin:0 0 12px}
-.sum ul.find li{border:0;padding:2px 0}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;margin:8px 0}
+:root{--ink:#1c2430;--sub:#525c69;--line:#d5dae1;--soft:#f4f6f8;--link:#0b57a4;--k0:#11603a;--k1:#7a4b00;--k2:#a11212;--k3:#4a525c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{font-family:system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;margin:0;color:var(--ink);background:#fff;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+a{color:var(--link)}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+header{padding-top:20px}
+h1{font-size:1.55rem;line-height:1.35;margin:0}
+.lead{margin:4px 0 0}
+.jump{margin:0;font-size:.9rem}
+.jump a{display:inline-block;padding:6px 0;margin-right:16px}
+/* さがす */
+.search{padding:8px 0 4px}
+.search input[type=search],.search select{width:100%;height:48px;font:inherit;color:inherit;background:#fff;border:1px solid #7d8794;border-radius:8px;padding:0 12px}
+.lab{display:block;font-size:.9rem;color:var(--sub);margin:0 0 2px}
+.kbns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;padding:0;border:0}
+.kbns button{--c:var(--k3);display:flex;justify-content:space-between;align-items:center;gap:4px;min-height:52px;padding:4px 12px;font:inherit;font-weight:bold;color:var(--c);background:#fff;border:2px solid var(--c);border-radius:8px;cursor:pointer;text-align:left}
+.kbns button b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.kbns button:hover{background:var(--soft)}
+.kbns button[aria-pressed=true]{background:var(--c);color:#fff}
+.kbns .k0{--c:var(--k0)}.kbns .k1{--c:var(--k1)}.kbns .k2{--c:var(--k2)}
+.row{display:grid;grid-template-columns:minmax(0,280px) auto;gap:4px 24px;align-items:end;justify-content:start}
+.check{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer}
+.check input{width:20px;height:20px;margin:0}
+.note{font-size:.9rem;color:var(--sub);margin:8px 0 0}
+/* 一覧 */
+.bar0{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;margin-top:16px;border-bottom:2px solid var(--ink);min-height:48px;scroll-margin-top:8px}
+#count{margin:0;font-weight:bold}
+.plain{font:inherit;color:var(--link);background:none;border:0;text-decoration:underline;min-height:44px;padding:0 4px;cursor:pointer}
+#list{list-style:none;padding:0;margin:0}
+#list li{display:grid;grid-template-columns:9.5em 1fr auto;gap:2px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.when{grid-row:1/3;font-size:.9rem;line-height:1.5}
+.when b{display:block;font-size:1.15rem}
+.when.soon b{color:var(--k2)}
+#list h2{font-size:1.08rem;line-height:1.5;margin:0}
+#list h2 a{display:inline-block;padding:2px 0}
+#list p{margin:2px 0 0}
+.meta{font-size:.9rem;color:var(--sub)}
+.tag{display:inline-block;padding:0 8px;border-radius:4px;font-size:.9rem;font-weight:bold;color:#fff;background:var(--k3);margin-right:8px}
+.tag.k0{background:var(--k0)}.tag.k1{background:var(--k1)}.tag.k2{background:var(--k2)}
+.go{grid-column:3;grid-row:1/3;align-self:center;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:9em;padding:0 14px;border:1px solid var(--link);border-radius:8px;text-decoration:none;font-size:.95rem}
+.go:hover{background:var(--soft)}
+#more{display:block;width:100%;min-height:52px;margin:16px 0;font:inherit;font-weight:bold;color:var(--link);background:#fff;border:1px solid var(--link);border-radius:8px;cursor:pointer}
+#more:hover{background:var(--soft)}
+.empty{padding:24px 0}
+/* 分かったこと */
+.sum{background:var(--soft);margin-top:40px;padding:28px 0;scroll-margin-top:0}
+.sum h2{font-size:1.3rem;margin:0 0 8px}
+.sum h3{font-size:1.05rem;margin:20px 0 0}
+.find{padding-left:1.3em;margin:0}
+.find li{padding:3px 0;max-width:46em}
+.small{font-size:.9rem;color:var(--sub);margin:4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;margin:8px 0}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
-.chart button{display:grid;grid-template-columns:11em 1fr;gap:8px;align-items:center;width:100%;font:inherit;font-size:.9rem;text-align:left;background:none;border:0;padding:3px 4px;border-radius:4px;cursor:pointer;color:inherit}
-.chart button:hover,.chart button:focus-visible,.chart button.on{background:#f0f0f0}
+.chart button{display:grid;grid-template-columns:11em 1fr;gap:8px;align-items:center;width:100%;min-height:36px;font:inherit;font-size:.9rem;text-align:left;background:none;border:0;padding:3px 4px;border-radius:4px;cursor:pointer;color:inherit}
+.chart button:hover,.chart button.on{background:#e3e8ee}
 .bar{display:flex;gap:2px;height:22px}
-.seg{display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;font-weight:bold;min-width:0}
+.seg{display:flex;align-items:center;justify-content:center;font-size:.875rem;color:#fff;font-weight:bold;min-width:0}
 .seg:first-child{border-radius:4px 0 0 4px}.seg:last-child{border-radius:0 4px 4px 0}
-.seg.dark{color:#222}
-.sum table{border-collapse:collapse;font-size:.85rem;margin-top:8px}
-.sum th,.sum td{border:1px solid #ccc;padding:2px 8px;text-align:right}
+.seg.dark{color:#1c2430}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link)}
+.sum table{border-collapse:collapse;background:#fff}
+.sum th,.sum td{border:1px solid var(--line);padding:4px 6px;text-align:right}
 .sum th:first-child,.sum td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+footer{padding:24px 0 40px;font-size:.9rem}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0 20px}
+footer li a{display:inline-block;padding:8px 0}
+footer p{margin:8px 0 0;color:var(--sub)}
+@media(max-width:640px){
+h1{font-size:1.4rem}
+header{padding-top:12px}
+.kbns{grid-template-columns:1fr 1fr}
+.kbns button{min-height:48px}
+.row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+#list li{display:block}
+.when{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.when b{font-size:1.05rem}
+.go{display:inline-flex;margin-top:8px;min-width:0}
+.chart button{grid-template-columns:10.2em 1fr}
+.sum th,.sum td{font-size:.875rem}
+}
 </style>
 </head>
 <body>
+<header class="wrap">
 <h1>公募のAIルール一覧</h1>
-<p>作品づくりにAIを使ってよい賞かどうかを、応募要項から同じ区分にそろえて調べられます。</p>
-<p class="small">区分は作成者の読み取りです。「記載なし」は許可を意味しません。応募の前に、必ず要項の原文を確認してください。締切と規定は月に1回見直します。</p>
-<p class="small"><a href="sparql.html">データを検索する</a>　<a href="award.html">賞の一覧</a>　<a href="org.html">主催者の一覧</a>　<a href="shusai.html">主催者の方へ（AIの定めの文を作る）</a></p>
-<section class="sum" aria-labelledby="sumh">
-<h2 id="sumh">分かったこと</h2>
+<p class="lead">その賞、AIを使って応募していい？ 要項を読んで4つに分けました。</p>
+<p class="jump"><a href="#found">調べて分かったこと</a><a href="shusai.html">主催者の方へ</a></p>
+</header>
+<main>
+<div class="wrap">
+<div class="search" role="search">
+<label class="lab" for="q">賞の名前・主催者・ジャンルでさがす</label>
+<input type="search" id="q" placeholder="例：短編小説、KADOKAWA" autocomplete="off">
+<div class="kbns" id="kbns" role="group" aria-label="AIの扱いでしぼり込む"></div>
+<div class="row">
+<div><label class="lab" for="bun">分野</label><select id="bun"><option value="">すべて</option><option>小説・脚本</option><option>絵本・童話</option><option>イラスト・漫画</option><option>写真</option><option>映像</option><option>詩歌・エッセイ</option><option>その他</option></select></div>
+<label class="check"><input type="checkbox" id="past">締切後も表示</label>
+</div>
+<p class="note" id="hint"></p>
+</div>
+<div class="bar0" id="top"><p id="count" aria-live="polite"></p><button type="button" class="plain" id="clear" hidden>条件を消す</button></div>
+<ul id="list"></ul>
+<button type="button" id="more" hidden></button>
+<noscript><p>この一覧はJavaScriptで表示しています。使えない場合は<a href="award.html">賞の一覧</a>か<a href="koubo-ai.csv">表（CSV）</a>をご覧ください。</p></noscript>
+</div>
+<section class="sum" id="found" aria-labelledby="sumh"><div class="wrap">
+<h2 id="sumh">調べて分かったこと</h2>
 <ul class="find" id="find"></ul>
+<h3>分野ごとのAIの扱い</h3>
 <p class="small" id="chartnote"></p>
 <div class="legend" id="legend"></div>
 <div class="chart" id="chart"></div>
-<details class="small"><summary>数を表で見る</summary><table id="sumtable"></table></details>
-</section>
-<div class="controls">
-<label>AIの扱い<select id="kbn"><option value="">すべて</option><option>使ってよい</option><option>補助だけ可</option><option>禁止</option><option>記載なし</option></select></label>
-<label>分野<select id="bun"><option value="">すべて</option><option>小説・脚本</option><option>絵本・童話</option><option>イラスト・漫画</option><option>写真</option><option>映像</option><option>詩歌・エッセイ</option><option>その他</option></select></label>
-<label>賞名・主催者など<input type="search" id="q"></label>
-<label><input type="checkbox" id="past"> 締切を過ぎたものも表示</label>
-</div>
-<p id="count" aria-live="polite"></p>
-<ul id="list"></ul>
-<footer class="small">
-<p>データ：<a href="koubo-ai.csv">表（CSV）</a>　<a href="koubo-ai.ttl">つながるデータ（Turtle）</a>　<a href="koubo-ai.jsonld">つながるデータ（JSON-LD）</a>　<a href="vocab.html">用語</a>　<a href="sparql.html">データを検索（SPARQL）</a></p>
+<details><summary>数を表で見る</summary><div class="scroll"><table id="sumtable"></table></div></details>
+</div></section>
+</main>
+<footer class="wrap">
+<ul><li><a href="award.html">賞の一覧</a></li><li><a href="org.html">主催者の一覧</a></li><li><a href="shusai.html">主催者の方へ（AIの定めの文を作る）</a></li><li><a href="sparql.html">データを検索（SPARQL）</a></li><li><a href="vocab.html">用語</a></li></ul>
+<ul><li><a href="koubo-ai.csv">表（CSV）</a></li><li><a href="koubo-ai.ttl">つながるデータ（Turtle）</a></li><li><a href="koubo-ai.jsonld">つながるデータ（JSON-LD）</a></li></ul>
+<p>区分は作成者の読み取りです。応募の前に、必ず要項の原文を確認してください。締切と規定は月に1回見直します。</p>
 <p>作成：sousaku-note　利用条件：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>（作者名を書けば、自由に使えます）　調査と作成にAI（Claude）を使いました。</p>
 </footer>
 <script type="text/plain" id="csv">
@@ -203,118 +273,75 @@ a087,第9回,2025-12-01,記載なし,要項のページにAIの記載が見当�
 a088,第1回,2026-05-07,記載なし,要項のページにAIの記載が見当たらない,https://novema.jp/contest/beluck/bl-now/01,2026-12-26
 a097,第25回,2026-05-18,記載なし,要項のページにAIの記載が見当たらない,https://promo.kadokawa.co.jp/beans/award/25th-award/index.html,2026-12-26
 </script>
-<script type="text/plain" id="links">
-種類,名前,ウィキデータ番号,国会図書館の番号,DBpediaの名前
-賞,創元SF短編賞,Q11167668,,創元SF短編賞
-賞,ハヤカワSFコンテスト,Q11326737,,ハヤカワ・SFコンテスト
-賞,文藝賞,Q877262,,文藝賞
-賞,『このミステリーがすごい！』大賞,Q11256410,,『このミステリーがすごい!』大賞
-賞,電撃小説大賞,Q619022,,電撃小説大賞
-賞,江戸川乱歩賞,Q906975,,江戸川乱歩賞
-賞,小説すばる新人賞,Q16143669,,小説すばる新人賞
-賞,横溝正史ミステリ＆ホラー大賞,Q11543301,,横溝正史ミステリ&ホラー大賞
-賞,集英社みらい文庫大賞,Q11659333,,集英社みらい文庫大賞
-賞,ファンタジア大賞,Q10847148,,ファンタジア大賞
-賞,カクヨムコンテスト【長編】,Q38276543,,カクヨムWeb小説コンテスト
-賞,カクヨムコンテスト【短編】,Q38276543,,カクヨムWeb小説コンテスト
-賞,MF文庫Jライトノベル新人賞,Q10851544,,MF文庫Jライトノベル新人賞
-賞,新潮新人賞,Q11503626,,新潮新人賞
-賞,小説現代長編新人賞,Q11463694,,小説現代長編新人賞
-賞,星海社FICTIONS新人賞,Q60996223,,星海社FICTIONS新人賞
-賞,小学館ライトノベル大賞,Q11459623,,小学館ライトノベル大賞
-賞,ネット小説大賞,Q105742095,,ネット小説大賞
-賞,講談社ラノベ文庫新人賞,Q17991010,,講談社ラノベ文庫新人賞
-賞,福島正実記念SF童話賞,Q11593155,,福島正実記念SF童話賞
-賞,日本漫画家協会賞,Q6156545,,日本漫画家協会賞
-賞,小学館新人コミック大賞,Q11459629,,小学館新人コミック大賞
-賞,ポプラ社小説新人賞,Q17219455,,ポプラ社小説新人賞
-賞,新潮ミステリー大賞,Q17217749,,新潮ミステリー大賞
-賞,文學界新人賞,Q11499935,,文學界新人賞
-賞,日本ファンタジーノベル大賞,Q6156617,,日本ファンタジーノベル大賞
-賞,小説 野性時代 新人賞,Q142663444,,
-主催,東京創元社,Q11132845,00786568,東京創元社
-主催,早川書房,Q11511323,00280009,早川書房
-主催,河出書房新社,Q11141263,00286766,河出書房新社
-主催,宝島社,Q11452544,00292152,宝島社
-主催,KADOKAWA,Q17224985,,KADOKAWA
-主催,日本推理作家協会,Q6948881,00267432,日本推理作家協会
-主催,集英社,Q844822,00303822,集英社
-主催,小学館,Q785697,00259664,小学館
-主催,京王電鉄,Q1332506,00734489,京王電鉄
-主催,新潮社,Q1184979,00302402,新潮社
-主催,読売新聞社,Q11631629,00259670,読売新聞社
-主催,中央公論新社,Q996095,00839832,中央公論新社
-主催,日本写真家協会,Q3488174,00294775,日本写真家協会
-主催,出入国在留管理庁,Q11388879,,出入国在留管理庁
-主催,ソニーマーケティング,Q11315197,00836687,ソニーマーケティング
-主催,朝日新聞社,Q444649,00256908,朝日新聞社
-主催,全日本写真連盟,Q11390033,00310127,全日本写真連盟
-主催,かすみがうら市,Q772817,,かすみがうら市
-主催,河原デザイン・アート専門学校,Q11553561,,河原デザイン・アート専門学校
-主催,日本新薬,Q11508222,00261989,日本新薬
-主催,クレヨンハウス,Q11299633,00798929,クレヨンハウス
-主催,はてな,Q848325,,はてな_(企業)
-主催,iU 情報経営イノベーション専門職大学,Q86743748,,情報経営イノベーション専門職大学
-主催,産経新聞社,Q11575035,00263398,産業経済新聞社
-主催,新潟医療福祉大学,Q11502846,01039006,新潟医療福祉大学
-主催,ピースボート,Q1049084,00267327,ピースボート
-主催,ノベルアップ＋,Q97312411,,ノベルアップ+
-主催,法務省,Q1031145,00281434,法務省
-主催,講談社,Q726081,00258003,講談社
-主催,星海社,Q11512950,001111570,星海社
-主催,アルファポリス,Q17192284,01151974,アルファポリス
-主催,クラウドゲート,Q11298897,,クラウドゲート_(企業)
-主催,光村図書出版,Q11388462,00836636,光村図書出版
-主催,岩崎書店,Q11474506,00380172,岩崎書店
-主催,宮城県大和町,Q1205377,00304066,大和町
-主催,朝日出版社,Q11517461,00400586,朝日出版社
-主催,キヤノンマーケティングジャパン,Q11297436,001152340,キヤノンマーケティングジャパン
-主催,美術文化協会,Q11609364,,美術文化協会
-主催,日本新聞協会,Q11508220,00264098,日本新聞協会
-主催,双葉社,Q2579061,00283884,双葉社
-主催,日本漫画家協会,Q2496450,00705595,日本漫画家協会
-主催,マガジンハウス,Q11339926,00259180,マガジンハウス
-主催,ポプラ社,Q3908386,00421745,ポプラ社
-主催,文藝春秋,Q906927,,文藝春秋
-主催,スターツ出版,Q11312055,00360749,スターツ出版
-主催,能代市,Q819587,00295952,能代市
-主催,美波町,Q1351153,01043575,美波町
-主催,牟岐町,Q1352217,00372099,牟岐町
-</script>
 <script>
 // CSVを読み込む（値の中に半角カンマは使わない決まり）
 const lines = document.getElementById('csv').textContent.trim().split(/\r?\n/);
 const head = lines[0].split(',');
 const rows = lines.slice(1).map(l => { const v = l.split(','); return Object.fromEntries(head.map((h, i) => [h, v[i]])); });
-// 賞名・主催者名から、ウィキデータの番号を引く対応表
-const links = document.getElementById('links').textContent.trim().split(/\r?\n/).slice(1).map(l => l.split(','));
 const order = ['使ってよい', '補助だけ可', '禁止', '記載なし'];
 const $ = id => document.getElementById(id);
 // 要素を1つ作る
 function el(tag, text, cls) { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
+// 全角と半角、大文字と小文字の違いをならして比べる
+const norm = s => s.normalize('NFKC').toLowerCase();
 // 今日の日付（利用者の端末の時刻で YYYY-MM-DD）
 const t = new Date();
 const today = [t.getFullYear(), String(t.getMonth() + 1).padStart(2, '0'), String(t.getDate()).padStart(2, '0')].join('-');
+const daysLeft = d => Math.round((Date.parse(d) - Date.parse(today)) / 864e5);
+const STEP = 20;
+const kbn = new Set(); // 選んでいる区分（空ならすべて。2つ以上も選べる）
+let limit = STEP;
+
+// 4区分のボタン（いまの条件で何件あるかを添える）
+$('kbns').replaceChildren(...order.map((k, i) => {
+  const b = el('button', k, 'k' + i); b.type = 'button'; b.dataset.k = k; b.append(el('b', ''));
+  b.addEventListener('click', () => { kbn.delete(k) || kbn.add(k); limit = STEP; show(); });
+  return b;
+}));
+const HINT = { '': '区分は2つ以上選べます。「記載なし」は、使ってよいという意味ではありません。', 使ってよい: 'AIの利用を受け付けると書いてある賞です。申告が必要な賞が多くあります。', 補助だけ可: '誤字の確認やアイデア出しなど、補助として使える賞です。範囲は賞ごとに違います。', 禁止: 'AIの使用や、AIで作った作品を受け付けない賞です。', 記載なし: '要項に定めが見当たらない賞です。使ってよいという意味ではないので、応募の前に主催者へ確認してください。' };
+
 function show() {
-  const k = $('kbn').value, b = $('bun').value, q = $('q').value.trim().toLowerCase();
-  const hit = rows.filter(r => (!k || r['AI区分'] === k) && (!b || r['分野'] === b) && (!q || (r['賞名'] + r['ジャンル'] + r['主催']).toLowerCase().includes(q)) && ($('past').checked || r['締切日'] >= today))
-    .sort((a, b) => a['締切日'].localeCompare(b['締切日']));
+  const b = $('bun').value, words = norm($('q').value).trim().split(/\s+/).filter(Boolean);
+  // 区分のほかの条件に合うもの
+  const base = rows.filter(r => (!b || r['分野'] === b) && ($('past').checked || r['締切日'] >= today) && words.every(w => norm(r['賞名'] + ' ' + r['主催'] + ' ' + r['ジャンル'] + ' ' + r['分野']).includes(w)));
+  const hit = base.filter(r => !kbn.size || kbn.has(r['AI区分'])).sort((x, y) => x['締切日'].localeCompare(y['締切日']));
+  document.querySelectorAll('#kbns button').forEach(x => {
+    const n = base.filter(r => r['AI区分'] === x.dataset.k).length;
+    x.lastChild.textContent = n; x.setAttribute('aria-pressed', kbn.has(x.dataset.k)); x.setAttribute('aria-label', x.dataset.k + ' ' + n + '件');
+  });
+  $('hint').textContent = HINT[kbn.size === 1 ? [...kbn][0] : ''];
   $('count').textContent = hit.length + '件（締切が近い順）';
-  $('list').replaceChildren(...hit.map(r => {
-    const li = document.createElement('li');
-    const h = el('h2', ''), ha = el('a', r['賞名'] + (r['回'] === '―' ? '' : '　' + r['回'])); ha.href = 'item/' + r.id + '.html'; h.append(ha);
-    const p = document.createElement('p');
-    p.append(el('span', r['AI区分'], 'kbn k' + order.indexOf(r['AI区分'])), '　締切 ' + r['締切日'] + '（' + r['締切の条件'] + '）　' + r['ジャンル']);
-    const a = el('a', r['確認方法'] === '公式' ? '公式の要項を見る' : '公募サイトの要項を見る'); a.href = r['要項URL'];
-    const last = el('p', '', 'small'); last.append(a, '　確認日 ' + r['確認日'] + '　確認元：' + r['確認方法']);
-    // 共同主催は名前が含まれるかで探す
-    const wd = links.filter(([k, n]) => k === '賞' ? n === r['賞名'] : r['主催'].includes(n));
-    if (wd.length) last.append('　関連データ：', ...wd.flatMap(([, n, q], i) => { const x = el('a', n); x.href = 'https://www.wikidata.org/wiki/' + q; return i ? ['、', x] : [x]; }));
-    li.append(h, p, el('p', '主催：' + r['主催']), el('p', r['規定の要点']), el('p', '申告：' + r['申告'] + (r['申告の場所'] === '―' ? '' : '（' + r['申告の場所'] + '）') + '　制作の記録：' + r['制作記録']), last);
-    return li;
-  }));
+  const used = kbn.size || b || words.length || $('past').checked;
+  $('clear').hidden = !used;
+  $('list').replaceChildren(...hit.slice(0, limit).map(card));
+  if (!hit.length) $('list').append(el('li', '条件に合う賞がありません。「条件を消す」を押すか、言葉を短くしてみてください。', 'empty'));
+  const rest = hit.length - limit;
+  $('more').hidden = rest <= 0; $('more').textContent = `続きを見る（あと${rest}件）`;
+  // いまの条件をURLに残す（人に送っても同じ画面が開く）
+  const u = new URLSearchParams();
+  if (kbn.size) u.set('ai', order.filter(k => kbn.has(k)).join('_')); if (b) u.set('bunya', b); if ($('q').value.trim()) u.set('q', $('q').value.trim()); if ($('past').checked) u.set('past', '1');
+  try { history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch { /* ファイルを直接開いたときは残せない */ }
 }
-['kbn', 'bun', 'q', 'past'].forEach(id => $(id).addEventListener('input', () => { show(); mark(); }));
+// 1件分
+function card(r) {
+  const li = document.createElement('li'), d = daysLeft(r['締切日']), [y, m, day] = r['締切日'].split('-').map(Number);
+  const when = el('div', '', 'when' + (d >= 0 && d <= 7 ? ' soon' : ''));
+  when.append(el('b', d < 0 ? '締切済み' : d === 0 ? '今日が締切' : `あと${d}日`), `${y}年${m}月${day}日 ${r['締切の条件']}`);
+  const h = el('h2', ''), ha = el('a', r['賞名'] + (r['回'] === '―' ? '' : '　' + r['回'])); ha.href = 'item/' + r.id + '.html'; h.append(ha);
+  const main = document.createElement('div'), p = document.createElement('p');
+  p.append(el('span', r['AI区分'], 'tag k' + order.indexOf(r['AI区分'])), r['規定の要点']);
+  main.append(h, p);
+  if (r['申告'] !== '―' && r['申告'] !== '不明' && r['申告'] !== '記載を確認できず') main.append(el('p', 'AIを使ったときの申告：' + r['申告'] + (r['申告の場所'] === '―' ? '' : '（' + r['申告の場所'] + '）')));
+  main.append(el('p', r['ジャンル'] + '｜' + r['主催'], 'meta'));
+  const go = el('a', r['確認方法'] === '公式' ? '公式の要項' : '公募サイトの要項', 'go'); go.href = r['要項URL']; go.setAttribute('aria-label', r['賞名'] + 'の' + go.textContent);
+  li.append(when, main, go);
+  return li;
+}
+// URLに条件があれば、それで開く
+{ const u = new URLSearchParams(location.search); (u.get('ai') || '').split('_').filter(k => order.includes(k)).forEach(k => kbn.add(k)); if (u.get('q')) $('q').value = u.get('q'); $('bun').value = u.get('bunya') || ''; if ($('bun').selectedIndex < 0) $('bun').value = ''; $('past').checked = u.get('past') === '1'; }
+['bun', 'q', 'past'].forEach(id => $(id).addEventListener('input', () => { limit = STEP; show(); mark(); }));
+$('more').addEventListener('click', () => { const n = limit; limit += STEP; show(); $('list').children[n]?.querySelector('h2 a').focus({ preventScroll: true }); });
+$('clear').addEventListener('click', () => { kbn.clear(); limit = STEP; $('bun').value = ''; $('q').value = ''; $('past').checked = false; show(); mark(); $('q').focus({ preventScroll: true }); });
 
 // ===== 分かったこと（分野ごとのAIの扱いの図）=====
 // 図は締切を過ぎたものも含め、調べた全件で数える
@@ -350,7 +377,7 @@ const past = document.getElementById('history').textContent.trim().split(/\r?\n/
 const changed = rows.filter(r => past.some(p => p[0] === r.id && p[3] !== r['AI区分']));
 if (changed.length) finds.splice(1, 0, `前回までの要項と比べられた${new Set(past.map(p => p[0])).size}の賞のうち、${changed.length}の賞でAIの扱いが変わっていました。うち${changed.filter(r => past.some(p => p[0] === r.id && p[3] === '記載なし')).length}の賞は「記載なし」から定めができたものです。`);
 $('find').replaceChildren(...finds.map(t => el('li', t)));
-$('chartnote').textContent = '分野ごとのAIの扱い（締切を過ぎたものも含む全' + rows.length + '件）。分野を押すと、下の一覧をその分野で絞り込みます。選んで集めた件数なので、世の中の公募全体の割合ではありません。';
+$('chartnote').textContent = '締切を過ぎたものも含む全' + rows.length + '件。分野を押すと、上の一覧をその分野でしぼり込みます。選んで集めた件数なので、世の中の公募全体の割合ではありません。';
 
 // 凡例
 $('legend').replaceChildren(...order.map(k => { const s = el('span', k); s.style.setProperty('--c', color[k]); return s; }));
@@ -368,7 +395,7 @@ $('chart').replaceChildren(...stat.map(s => {
   });
   b.append(el('span', s.f + '（' + s.n + '件）'), bar);
   // 押すとその分野で一覧を絞る。もう一度押すと解除
-  b.addEventListener('click', () => { $('bun').value = $('bun').value === s.f ? '' : s.f; show(); mark(); $('count').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  b.addEventListener('click', () => { $('bun').value = $('bun').value === s.f ? '' : s.f; limit = STEP; show(); mark(); $('top').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
   return b;
 }));
 // 選んでいる分野の棒に印をつける
