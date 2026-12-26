@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>主催者の方へ：AIの定めを書く｜公募のAIルール一覧</title>
+<style>body{font-family:system-ui,"Yu Gothic UI",sans-serif;line-height:1.7;max-width:860px;margin:0 auto;padding:16px;color:#222;background:#fff}
+nav{font-size:.9rem;border-bottom:1px solid #ccc;padding-bottom:8px}a{color:#0b57a4}h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.6em}
+dl{display:grid;grid-template-columns:8em 1fr;gap:8px 12px}dt{color:#555}dd{margin:0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+.kbn{display:inline-block;border:1.5px solid;border-radius:4px;padding:0 6px;font-size:.85rem;font-weight:bold;white-space:nowrap}
+.allowed{color:#1f6b43}.assist-only{color:#7a5b00}.prohibited{color:#a62f2a}.not-stated{color:#555}
+.small,footer{font-size:.85rem;color:#555}code{font-size:.9em;overflow-wrap:anywhere}:target{background:#fff7d6}
+textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;padding:8px}
+button,select{font:inherit;padding:6px 12px;margin:4px 6px 4px 0}label{display:block;margin:10px 0}.scroll{overflow-x:auto}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+[hidden]{display:none!important}
+td code{white-space:nowrap}
+</style></head><body>
+<nav><a href="index.html">公募のAIルール一覧</a>　<a href="award.html">賞</a>　<a href="org.html">主催者</a>　<a href="vocab.html">用語</a>　<a href="sparql.html">データを検索</a>　<a href="shusai.html">主催者の方へ</a></nav>
+<main><h1>主催者の方へ：AIの定めを書く</h1>
+<p>調べた100件のうち29件は、要項にAIを使ってよいかの定めが見当たりませんでした。3つ選ぶと、要項に貼れる文と、機械で読める形のデータができます。自由に書き換えて使ってください。</p>
+<label>AIの扱い<br><select id="r"><option value="allowed">使ってよい（使ったら申告）</option><option value="assist-only">補助だけ可</option><option value="prohibited">禁止</option></select></label>
+<label id="pl">申告する場所<br><select id="p"><option>応募フォームの備考欄</option><option>作品の末尾</option><option>あらすじ（梗概）の末尾</option><option>略歴の欄</option></select></label>
+<label id="kl"><input type="checkbox" id="k" checked> 使った記録を残すように求める</label>
+<h2>要項に貼る文</h2>
+<textarea id="t" rows="7" aria-label="要項に貼る文"></textarea><p><button data-c="t">文をコピー</button></p>
+<h2>機械で読める形（要項のページのHTMLに貼る）</h2>
+<textarea id="j" rows="12" aria-label="機械で読める形"></textarea><p><button data-c="j">データをコピー</button> <span id="m" class="small" aria-live="polite"></span></p>
+<p class="small">文は作成者が書いた例で、法律の助言ではありません。実際の規定は主催者の判断で決めてください。</p>
+<script>
+const $ = id => document.getElementById(id), LABEL = { allowed: '使ってよい', 'assist-only': '補助だけ可', prohibited: '禁止' };
+function make() {
+  const r = $('r').value, ban = r === 'prohibited', p = $('p').value, k = $('k').checked;
+  $('pl').hidden = $('kl').hidden = ban;
+  const head = { allowed: '・生成AIを使った作品も応募できます。', 'assist-only': '・生成AIは、アイデア出し・調べもの・誤字の確認などの補助に限って使えます。\n・AIが作った文章や画像を、そのまま、または一部を直して作品に使うことはできません。', prohibited: '・生成AIを使った作品は応募できません。アイデア出しや誤字の確認に使うことも含みます。\n・応募の後に使用が分かった場合は、審査の対象から外します。' }[r];
+  $('t').value = '【生成AIの利用について】\n' + head + (ban ? '' : `\n・使った場合は、「${p}」に、使ったAIの名前と、何に使ったかを書いてください。` + (k ? '\n・AIへの指示と結果の記録を、審査結果の発表まで残してください。確認をお願いすることがあります。' : ''));
+  const d = { '@context': { k: 'https://sousaku-note.github.io/koubo-ai/vocab#', schema: 'http://schema.org/' }, '@type': 'k:Koubo', 'schema:name': 'ここに賞の名前', 'k:rule': { '@id': 'k:' + r } };
+  if (!ban) { d['k:disclosure'] = '必要'; d['k:disclosurePlace'] = p; if (k) d['k:record'] = '保存が必要'; }
+  $('j').value = '<script type="application/ld+json">\n' + JSON.stringify(d, null, 2) + '\n<\/script>';
+}
+['r', 'p', 'k'].forEach(i => $(i).addEventListener('input', make));
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => { const e = $(b.dataset.c); try { await navigator.clipboard.writeText(e.value); $('m').textContent = 'コピーしました'; } catch { e.select(); $('m').textContent = '選んだ状態にしました。コピーしてください'; } });
+make();
+</script>
+
+</main><footer><p>作成：sousaku-note　利用条件：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>　区分は作成者の読み取りです。応募の前に、必ず要項の原文を確認してください。</p></footer></body></html>

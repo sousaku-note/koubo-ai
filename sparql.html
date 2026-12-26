@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>データを検索（SPARQL）｜公募のAIルール一覧</title>
+<style>body{font-family:system-ui,"Yu Gothic UI",sans-serif;line-height:1.7;max-width:860px;margin:0 auto;padding:16px;color:#222;background:#fff}
+nav{font-size:.9rem;border-bottom:1px solid #ccc;padding-bottom:8px}a{color:#0b57a4}h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.6em}
+dl{display:grid;grid-template-columns:8em 1fr;gap:8px 12px}dt{color:#555}dd{margin:0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+.kbn{display:inline-block;border:1.5px solid;border-radius:4px;padding:0 6px;font-size:.85rem;font-weight:bold;white-space:nowrap}
+.allowed{color:#1f6b43}.assist-only{color:#7a5b00}.prohibited{color:#a62f2a}.not-stated{color:#555}
+.small,footer{font-size:.85rem;color:#555}code{font-size:.9em;overflow-wrap:anywhere}:target{background:#fff7d6}
+textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;padding:8px}
+button,select{font:inherit;padding:6px 12px;margin:4px 6px 4px 0}label{display:block;margin:10px 0}.scroll{overflow-x:auto}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+[hidden]{display:none!important}
+td code{white-space:nowrap}
+</style></head><body>
+<nav><a href="index.html">公募のAIルール一覧</a>　<a href="award.html">賞</a>　<a href="org.html">主催者</a>　<a href="vocab.html">用語</a>　<a href="sparql.html">データを検索</a>　<a href="shusai.html">主催者の方へ</a></nav>
+<main><h1>データを検索（SPARQL）</h1>
+<p>このデータ全体を、お使いのブラウザの中で検索できます。例を押すと、検索式が入って実行されます。書き換えて試せます。</p>
+<div id="ex"></div>
+<textarea id="q" rows="12" aria-label="検索式"></textarea>
+<p><button id="run">実行</button> <span id="msg" class="small" aria-live="polite">準備しています…</span></p>
+<div class="scroll"><table id="out"></table></div>
+<h2>ウィキデータと組み合わせる</h2>
+<p>賞の始まった年はこのデータに入っていません。ウィキデータに問い合わせて結びつけると、「歴史の長い賞ほどAIにどう向き合っているか」が見られます。</p>
+<p><button id="wd">賞の始まった年とAIの扱いを並べる</button> <span id="msg2" class="small" aria-live="polite"></span></p>
+<div class="scroll"><table id="out2"></table></div>
+<p class="small">検索の仕組みに Oxigraph（公開のソフト）を使い、外部のサイトから読み込みます。</p>
+<script type="module">
+const $ = id => document.getElementById(id);
+const P = 'PREFIX k: <https://sousaku-note.github.io/koubo-ai/vocab#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\nPREFIX schema: <http://schema.org/>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\n';
+const EX = {
+  '使ってよい公募を締切順に': 'SELECT ?公募 ?締切 ?要点 WHERE {\n  ?k a k:Koubo ; rdfs:label ?公募 ; k:rule k:allowed ; k:deadline ?締切 ; k:ruleNote ?要点 .\n} ORDER BY ?締切',
+  '分野ごとの区分の数': 'SELECT ?分野 ?扱い (COUNT(*) AS ?件数) WHERE {\n  ?k k:field ?分野 ; k:rule/skos:prefLabel ?扱い .\n} GROUP BY ?分野 ?扱い ORDER BY ?分野 DESC(?件数)',
+  '規定が変わった賞': 'SELECT DISTINCT ?賞 ?当時の回 ?締切 ?当時 ?いま WHERE {\n  ?s k:snapshotOf ?a ; k:edition ?当時の回 ; k:deadline ?締切 ; k:rule ?r1 .\n  ?k k:award ?a ; k:rule ?r2 . ?a rdfs:label ?賞 .\n  ?r1 skos:prefLabel ?当時 . ?r2 skos:prefLabel ?いま .\n  FILTER(?r1 != ?r2)\n} ORDER BY ?賞 ?締切',
+  '同じ主催者で扱いが分かれる': 'SELECT ?主催 (GROUP_CONCAT(DISTINCT ?l; separator="・") AS ?扱い) (COUNT(DISTINCT ?k) AS ?件数) WHERE {\n  ?k schema:organizer/rdfs:label ?主催 ; k:rule/skos:prefLabel ?l .\n} GROUP BY ?主催 HAVING(COUNT(DISTINCT ?l) > 1) ORDER BY DESC(?件数)',
+};
+function draw(t, heads, rows) {
+  const tr = (cs, tag) => { const r = document.createElement('tr'); cs.forEach(c => { const e = document.createElement(tag); e.textContent = c; r.append(e); }); return r; };
+  t.replaceChildren(tr(heads, 'th'), ...rows.map(r => tr(r, 'td')));
+}
+let store;
+function run() {
+  try {
+    const t0 = performance.now(), rs = store.query($('q').value);
+    const list = [...rs], heads = [...new Set(list.flatMap(m => [...m.keys()]))];
+    draw($('out'), heads, list.map(m => heads.map(h => m.get(h)?.value ?? '')));
+    $('msg').textContent = `${list.length}行（${Math.round(performance.now() - t0)}ミリ秒）`;
+  } catch (e) { $('msg').textContent = '検索式を実行できませんでした：' + e.message; }
+}
+for (const [n, q] of Object.entries(EX)) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { $('q').value = P + q; if (store) run(); }; $('ex').append(b); }
+$('q').value = P + Object.values(EX)[0];
+$('run').onclick = () => store && run();
+$('wd').onclick = async () => {
+  if (!store) return;
+  $('msg2').textContent = 'ウィキデータに問い合わせています…';
+  try {
+    const mine = [...store.query(P + 'SELECT ?w ?n ?l WHERE { ?k k:award ?a ; k:rule/skos:prefLabel ?l . ?a owl:sameAs ?w ; rdfs:label ?n . FILTER(STRSTARTS(STR(?w), "http://www.wikidata.org/")) }')].map(m => ['w', 'n', 'l'].map(x => m.get(x).value));
+    const q = `SELECT ?w (MIN(YEAR(?d)) AS ?y) WHERE { VALUES ?w { ${mine.map(m => '<' + m[0] + '>').join(' ')} } ?w wdt:P571 ?d } GROUP BY ?w`;
+    const j = await (await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q))).json();
+    const y = new Map(j.results.bindings.map(b => [b.w.value, b.y.value]));
+    const rows = mine.filter(m => y.has(m[0])).map(m => [y.get(m[0]), m[1], m[2]]).sort((a, b) => a[0] - b[0]);
+    draw($('out2'), ['始まった年', '賞', 'いまのAIの扱い'], rows);
+    $('msg2').textContent = `${rows.length}件（ウィキデータに始まった年が登録されている賞だけ）`;
+  } catch (e) { $('msg2').textContent = 'ウィキデータから受け取れませんでした。時間をおいて試してください。'; }
+};
+try {
+  const ox = await import('https://cdn.jsdelivr.net/npm/oxigraph@0.4.11/web.js');
+  await ox.default();
+  store = new ox.Store();
+  store.load(await (await fetch('koubo-ai.ttl')).text(), { format: 'text/turtle' });
+  run();
+} catch (e) { $('msg').textContent = '検索の準備ができませんでした。データは koubo-ai.ttl から取れます。'; }
+</script>
+
+</main><footer><p>作成：sousaku-note　利用条件：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>　区分は作成者の読み取りです。応募の前に、必ず要項の原文を確認してください。</p></footer></body></html>

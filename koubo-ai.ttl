@@ -1,0 +1,2899 @@
+@prefix k: <https://sousaku-note.github.io/koubo-ai/vocab#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://sousaku-note.github.io/koubo-ai/> a schema:Dataset , dcat:Dataset ;
+  dct:title "公募のAIルール一覧"@ja ;
+  dct:creator "sousaku-note"@ja ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dct:modified "2026-12-26"^^xsd:date ;
+  dct:description "日本の公募・賞の応募要項から、生成AIを使ってよいかを4つの区分にそろえたデータ"@ja ;
+  dcat:distribution <https://sousaku-note.github.io/koubo-ai/koubo-ai.ttl> , <https://sousaku-note.github.io/koubo-ai/koubo-ai.jsonld> , <https://sousaku-note.github.io/koubo-ai/koubo-ai.csv> .
+
+<https://sousaku-note.github.io/koubo-ai/koubo-ai.ttl> a dcat:Distribution ;
+  dcat:downloadURL <https://sousaku-note.github.io/koubo-ai/koubo-ai.ttl> ;
+  dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://sousaku-note.github.io/koubo-ai/koubo-ai.jsonld> a dcat:Distribution ;
+  dcat:downloadURL <https://sousaku-note.github.io/koubo-ai/koubo-ai.jsonld> ;
+  dcat:mediaType <https://www.iana.org/assignments/media-types/application/ld+json> .
+
+<https://sousaku-note.github.io/koubo-ai/koubo-ai.csv> a dcat:Distribution ;
+  dcat:downloadURL <https://sousaku-note.github.io/koubo-ai/koubo-ai.csv> ;
+  dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+
+k:Award a rdfs:Class ;
+  rdfs:label "賞"@ja ;
+  rdfs:comment "回をまたいで続く賞・コンテスト"@ja .
+
+k:Koubo a rdfs:Class ;
+  rdfs:label "公募"@ja ;
+  rdfs:comment "作品の募集1回分"@ja .
+
+k:RuleSnapshot a rdfs:Class ;
+  rdfs:label "過去の規定"@ja ;
+  rdfs:comment "前回までの要項から読み取ったAIの扱い"@ja .
+
+k:rule a rdf:Property ;
+  rdfs:label "AIの扱い"@ja ;
+  rdfs:range skos:Concept .
+
+k:ruleNote a rdf:Property ;
+  rdfs:label "規定の要点"@ja ;
+  rdfs:subPropertyOf dct:description .
+
+k:disclosure a rdf:Property ;
+  rdfs:label "AIを使ったことの申告"@ja .
+
+k:disclosurePlace a rdf:Property ;
+  rdfs:label "申告の場所"@ja .
+
+k:record a rdf:Property ;
+  rdfs:label "制作記録"@ja .
+
+k:award a rdf:Property ;
+  rdfs:label "対象の賞"@ja ;
+  rdfs:range k:Award ;
+  rdfs:subPropertyOf schema:isPartOf .
+
+k:deadline a rdf:Property ;
+  rdfs:label "締切日"@ja ;
+  rdfs:range xsd:date .
+
+k:deadlineNote a rdf:Property ;
+  rdfs:label "締切の条件"@ja .
+
+k:edition a rdf:Property ;
+  rdfs:label "回"@ja .
+
+k:checkedOn a rdf:Property ;
+  rdfs:label "確認日"@ja ;
+  rdfs:range xsd:date .
+
+k:checkedBy a rdf:Property ;
+  rdfs:label "確認方法"@ja .
+
+k:genre a rdf:Property ;
+  rdfs:label "ジャンル"@ja ;
+  rdfs:subPropertyOf schema:genre .
+
+k:field a rdf:Property ;
+  rdfs:label "分野"@ja .
+
+k:snapshotOf a rdf:Property ;
+  rdfs:label "過去の規定の対象の賞"@ja ;
+  rdfs:range k:Award .
+
+k:aiRule a skos:ConceptScheme ;
+  skos:prefLabel "公募でのAIの扱い"@ja .
+
+k:allowed a skos:Concept ;
+  skos:inScheme k:aiRule ;
+  skos:topConceptOf k:aiRule ;
+  skos:prefLabel "使ってよい"@ja ;
+  skos:definition "AIの利用を受け付けると書いてある、または使用を前提に申告だけを求めている"@ja ;
+  skos:narrowMatch <https://hidetohiranuma.github.io/ai-rules-lod/vocab#L4> , <https://hidetohiranuma.github.io/ai-rules-lod/vocab#L5> , <https://hidetohiranuma.github.io/ai-rules-lod/vocab#L6> .
+
+k:assist-only a skos:Concept ;
+  skos:inScheme k:aiRule ;
+  skos:topConceptOf k:aiRule ;
+  skos:prefLabel "補助だけ可"@ja ;
+  skos:definition "補助的な利用に触れ、その範囲で申告などを求めている"@ja ;
+  skos:narrowMatch <https://hidetohiranuma.github.io/ai-rules-lod/vocab#L2> , <https://hidetohiranuma.github.io/ai-rules-lod/vocab#L3> .
+
+k:prohibited a skos:Concept ;
+  skos:inScheme k:aiRule ;
+  skos:topConceptOf k:aiRule ;
+  skos:prefLabel "禁止"@ja ;
+  skos:definition "AIの使用、AIを使った作品、またはAIが作った画像や文章を受け付けないと書いてある"@ja ;
+  skos:narrowMatch <https://hidetohiranuma.github.io/ai-rules-lod/vocab#L0> , <https://hidetohiranuma.github.io/ai-rules-lod/vocab#L1> .
+
+k:not-stated a skos:Concept ;
+  skos:inScheme k:aiRule ;
+  skos:topConceptOf k:aiRule ;
+  skos:prefLabel "記載なし"@ja ;
+  skos:definition "AIを使ってよいかの定めが応募要項のページに見当たらない（許可を意味しない）。使ったかどうかを答えさせるだけのものも含む"@ja ;
+  skos:closeMatch <https://hidetohiranuma.github.io/ai-rules-lod/vocab#LN> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%9D%B1%E4%BA%AC%E5%89%B5%E5%85%83%E7%A4%BE> a schema:Organization ;
+  rdfs:label "東京創元社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11132845> , <http://id.ndl.go.jp/auth/entity/00786568> , <http://ja.dbpedia.org/resource/%E6%9D%B1%E4%BA%AC%E5%89%B5%E5%85%83%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%97%A9%E5%B7%9D%E6%9B%B8%E6%88%BF> a schema:Organization ;
+  rdfs:label "早川書房"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11511323> , <http://id.ndl.go.jp/auth/entity/00280009> , <http://ja.dbpedia.org/resource/%E6%97%A9%E5%B7%9D%E6%9B%B8%E6%88%BF> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%B2%B3%E5%87%BA%E6%9B%B8%E6%88%BF%E6%96%B0%E7%A4%BE> a schema:Organization ;
+  rdfs:label "河出書房新社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11141263> , <http://id.ndl.go.jp/auth/entity/00286766> , <http://ja.dbpedia.org/resource/%E6%B2%B3%E5%87%BA%E6%9B%B8%E6%88%BF%E6%96%B0%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%AE%9D%E5%B3%B6%E7%A4%BE> a schema:Organization ;
+  rdfs:label "宝島社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11452544> , <http://id.ndl.go.jp/auth/entity/00292152> , <http://ja.dbpedia.org/resource/%E5%AE%9D%E5%B3%B6%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> a schema:Organization ;
+  rdfs:label "KADOKAWA"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q17224985> , <http://ja.dbpedia.org/resource/KADOKAWA> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E6%8E%A8%E7%90%86%E4%BD%9C%E5%AE%B6%E5%8D%94%E4%BC%9A> a schema:Organization ;
+  rdfs:label "日本推理作家協会"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q6948881> , <http://id.ndl.go.jp/auth/entity/00267432> , <http://ja.dbpedia.org/resource/%E6%97%A5%E6%9C%AC%E6%8E%A8%E7%90%86%E4%BD%9C%E5%AE%B6%E5%8D%94%E4%BC%9A> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E9%9B%86%E8%8B%B1%E7%A4%BE> a schema:Organization ;
+  rdfs:label "集英社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q844822> , <http://id.ndl.go.jp/auth/entity/00303822> , <http://ja.dbpedia.org/resource/%E9%9B%86%E8%8B%B1%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%B0%8F%E5%AD%A6%E9%A4%A8> a schema:Organization ;
+  rdfs:label "小学館"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q785697> , <http://id.ndl.go.jp/auth/entity/00259664> , <http://ja.dbpedia.org/resource/%E5%B0%8F%E5%AD%A6%E9%A4%A8> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E4%BA%AC%E7%8E%8B%E9%9B%BB%E9%89%84> a schema:Organization ;
+  rdfs:label "京王電鉄"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q1332506> , <http://id.ndl.go.jp/auth/entity/00734489> , <http://ja.dbpedia.org/resource/%E4%BA%AC%E7%8E%8B%E9%9B%BB%E9%89%84> .
+
+<https://sousaku-note.github.io/koubo-ai/org#Nola> a schema:Organization ;
+  rdfs:label "Nola"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%96%B0%E6%BD%AE%E7%A4%BE> a schema:Organization ;
+  rdfs:label "新潮社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q1184979> , <http://id.ndl.go.jp/auth/entity/00302402> , <http://ja.dbpedia.org/resource/%E6%96%B0%E6%BD%AE%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%B7%E3%83%BC%E3%82%B9%E3%83%AA%E3%83%BC%E3%83%95%E3%82%A3%E3%83%AB%E3%83%A0> a schema:Organization ;
+  rdfs:label "シースリーフィルム"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#LightKing> a schema:Organization ;
+  rdfs:label "LightKing"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%B5%B7%E9%A6%AC> a schema:Organization ;
+  rdfs:label "海馬"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E8%AA%AD%E5%A3%B2%E6%96%B0%E8%81%9E%E7%A4%BE> a schema:Organization ;
+  rdfs:label "読売新聞社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11631629> , <http://id.ndl.go.jp/auth/entity/00259670> , <http://ja.dbpedia.org/resource/%E8%AA%AD%E5%A3%B2%E6%96%B0%E8%81%9E%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E4%B8%AD%E5%A4%AE%E5%85%AC%E8%AB%96%E6%96%B0%E7%A4%BE> a schema:Organization ;
+  rdfs:label "中央公論新社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q996095> , <http://id.ndl.go.jp/auth/entity/00839832> , <http://ja.dbpedia.org/resource/%E4%B8%AD%E5%A4%AE%E5%85%AC%E8%AB%96%E6%96%B0%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E5%86%99%E7%9C%9F%E5%AE%B6%E5%8D%94%E4%BC%9A> a schema:Organization ;
+  rdfs:label "日本写真家協会"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q3488174> , <http://id.ndl.go.jp/auth/entity/00294775> , <http://ja.dbpedia.org/resource/%E6%97%A5%E6%9C%AC%E5%86%99%E7%9C%9F%E5%AE%B6%E5%8D%94%E4%BC%9A> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%B3%95%E5%8B%99%E7%9C%81> a schema:Organization ;
+  rdfs:label "法務省"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q1031145> , <http://id.ndl.go.jp/auth/entity/00281434> , <http://ja.dbpedia.org/resource/%E6%B3%95%E5%8B%99%E7%9C%81> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%87%BA%E5%85%A5%E5%9B%BD%E5%9C%A8%E7%95%99%E7%AE%A1%E7%90%86%E5%BA%81> a schema:Organization ;
+  rdfs:label "出入国在留管理庁"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11388879> , <http://ja.dbpedia.org/resource/%E5%87%BA%E5%85%A5%E5%9B%BD%E5%9C%A8%E7%95%99%E7%AE%A1%E7%90%86%E5%BA%81> .
+
+<https://sousaku-note.github.io/koubo-ai/org#KFF%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> a schema:Organization ;
+  rdfs:label "KFF実行委員会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E4%BA%94%E6%A2%9D%E5%B8%82%E8%A6%B3%E5%85%89%E5%8D%94%E4%BC%9A> a schema:Organization ;
+  rdfs:label "五條市観光協会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%BD%E3%83%8B%E3%83%BC%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0> a schema:Organization ;
+  rdfs:label "ソニーマーケティング"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11315197> , <http://id.ndl.go.jp/auth/entity/00836687> , <http://ja.dbpedia.org/resource/%E3%82%BD%E3%83%8B%E3%83%BC%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%9C%9D%E6%97%A5%E6%96%B0%E8%81%9E%E7%A4%BE> a schema:Organization ;
+  rdfs:label "朝日新聞社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q444649> , <http://id.ndl.go.jp/auth/entity/00256908> , <http://ja.dbpedia.org/resource/%E6%9C%9D%E6%97%A5%E6%96%B0%E8%81%9E%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%85%A8%E6%97%A5%E6%9C%AC%E5%86%99%E7%9C%9F%E9%80%A3%E7%9B%9F> a schema:Organization ;
+  rdfs:label "全日本写真連盟"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11390033> , <http://id.ndl.go.jp/auth/entity/00310127> , <http://ja.dbpedia.org/resource/%E5%85%A8%E6%97%A5%E6%9C%AC%E5%86%99%E7%9C%9F%E9%80%A3%E7%9B%9F> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%A3%AE%E6%9E%97%E6%96%87%E5%8C%96%E5%8D%94%E4%BC%9A> a schema:Organization ;
+  rdfs:label "森林文化協会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%83%8E%E3%83%99%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97%EF%BC%8B> a schema:Organization ;
+  rdfs:label "ノベルアップ＋"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q97312411> , <http://ja.dbpedia.org/resource/%E3%83%8E%E3%83%99%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97+> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%81%8B%E3%81%99%E3%81%BF%E3%81%8C%E3%81%86%E3%82%89%E5%B8%82> a schema:Organization ;
+  rdfs:label "かすみがうら市"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q772817> , <http://ja.dbpedia.org/resource/%E3%81%8B%E3%81%99%E3%81%BF%E3%81%8C%E3%81%86%E3%82%89%E5%B8%82> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%B2%B3%E5%8E%9F%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%83%BB%E3%82%A2%E3%83%BC%E3%83%88%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1> a schema:Organization ;
+  rdfs:label "河原デザイン・アート専門学校"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11553561> , <http://ja.dbpedia.org/resource/%E6%B2%B3%E5%8E%9F%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%83%BB%E3%82%A2%E3%83%BC%E3%83%88%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1> .
+
+<https://sousaku-note.github.io/koubo-ai/org#ForCreators> a schema:Organization ;
+  rdfs:label "ForCreators"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%83%93%E3%83%AB%E3%83%9C> a schema:Organization ;
+  rdfs:label "ビルボ"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%A2%85%E8%8A%B1%E5%85%90%E7%AB%A5%E6%96%87%E5%AD%A6%E3%83%BB%E7%B5%B5%E6%9C%AC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC> a schema:Organization ;
+  rdfs:label "梅花児童文学・絵本センター"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E6%96%B0%E8%96%AC> a schema:Organization ;
+  rdfs:label "日本新薬"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11508222> , <http://id.ndl.go.jp/auth/entity/00261989> , <http://ja.dbpedia.org/resource/%E6%97%A5%E6%9C%AC%E6%96%B0%E8%96%AC> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%AF%E3%83%AC%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%A6%E3%82%B9> a schema:Organization ;
+  rdfs:label "クレヨンハウス"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11299633> , <http://id.ndl.go.jp/auth/entity/00798929> , <http://ja.dbpedia.org/resource/%E3%82%AF%E3%83%AC%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%A6%E3%82%B9> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%81%AF%E3%81%A6%E3%81%AA> a schema:Organization ;
+  rdfs:label "はてな"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q848325> , <http://ja.dbpedia.org/resource/%E3%81%AF%E3%81%A6%E3%81%AA_(%E4%BC%81%E6%A5%AD)> .
+
+<https://sousaku-note.github.io/koubo-ai/org#OMNI%20TOKYO> a schema:Organization ;
+  rdfs:label "OMNI TOKYO"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%9C%AD%E5%B9%8C%E5%9B%BD%E9%9A%9BAI%E6%98%A0%E7%94%BB%E7%A5%AD%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> a schema:Organization ;
+  rdfs:label "札幌国際AI映画祭実行委員会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#SDGs%E3%80%8C%E8%AA%B0%E3%81%B2%E3%81%A8%E3%82%8A%E5%8F%96%E3%82%8A%E6%AE%8B%E3%81%95%E3%81%AA%E3%81%84%E3%80%8D%E5%B0%8F%E8%AB%96%E6%96%87%EF%BC%8F%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%EF%BC%8FAI%20%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%882026%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> a schema:Organization ;
+  rdfs:label "SDGs「誰ひとり取り残さない」小論文／イラスト／AI コンテスト2026実行委員会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#WAVE%20CREATION> a schema:Organization ;
+  rdfs:label "WAVE CREATION"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#iU%20%E6%83%85%E5%A0%B1%E7%B5%8C%E5%96%B6%E3%82%A4%E3%83%8E%E3%83%99%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%82%E9%96%80%E8%81%B7%E5%A4%A7%E5%AD%A6> a schema:Organization ;
+  rdfs:label "iU 情報経営イノベーション専門職大学"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q86743748> , <http://ja.dbpedia.org/resource/%E6%83%85%E5%A0%B1%E7%B5%8C%E5%96%B6%E3%82%A4%E3%83%8E%E3%83%99%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%82%E9%96%80%E8%81%B7%E5%A4%A7%E5%AD%A6> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%20%E3%83%95%E3%82%A3%E3%83%AB%E3%83%A0%E3%83%95%E3%82%A7%E3%82%B9%E3%83%86%E3%82%A3%E3%83%90%E3%83%AB%20%26%20%E3%82%A2%E3%82%B8%E3%82%A2> a schema:Organization ;
+  rdfs:label "ショートショート フィルムフェスティバル & アジア"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E3%83%BB%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC> a schema:Organization ;
+  rdfs:label "シナリオ・センター"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E7%94%A3%E7%B5%8C%E6%96%B0%E8%81%9E%E7%A4%BE> a schema:Organization ;
+  rdfs:label "産経新聞社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11575035> , <http://id.ndl.go.jp/auth/entity/00263398> , <http://ja.dbpedia.org/resource/%E7%94%A3%E6%A5%AD%E7%B5%8C%E6%B8%88%E6%96%B0%E8%81%9E%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%96%B0%E6%BD%9F%E5%8C%BB%E7%99%82%E7%A6%8F%E7%A5%89%E5%A4%A7%E5%AD%A6> a schema:Organization ;
+  rdfs:label "新潟医療福祉大学"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11502846> , <http://id.ndl.go.jp/auth/entity/01039006> , <http://ja.dbpedia.org/resource/%E6%96%B0%E6%BD%9F%E5%8C%BB%E7%99%82%E7%A6%8F%E7%A5%89%E5%A4%A7%E5%AD%A6> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%83%94%E3%83%BC%E3%82%B9%E3%83%9C%E3%83%BC%E3%83%88> a schema:Organization ;
+  rdfs:label "ピースボート"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q1049084> , <http://id.ndl.go.jp/auth/entity/00267327> , <http://ja.dbpedia.org/resource/%E3%83%94%E3%83%BC%E3%82%B9%E3%83%9C%E3%83%BC%E3%83%88> .
+
+<https://sousaku-note.github.io/koubo-ai/org#LOD%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> a schema:Organization ;
+  rdfs:label "LODチャレンジ実行委員会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E7%B1%B3%E5%B1%8B> a schema:Organization ;
+  rdfs:label "米屋"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%B2%A1%E5%B1%B1%E5%B8%82%E6%B0%91%E3%81%AE%E6%97%A5%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> a schema:Organization ;
+  rdfs:label "岡山市民の日実行委員会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B5%B4%E5%A0%B4%E7%B5%84%E5%90%88> a schema:Organization ;
+  rdfs:label "東京都浴場組合"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%85%A8%E5%9B%BD%E6%B5%B4%E5%A0%B4%E7%B5%84%E5%90%88> a schema:Organization ;
+  rdfs:label "全国浴場組合"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%81%BE%E3%82%8B%E3%81%9B%E3%82%93> a schema:Organization ;
+  rdfs:label "まるせん"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E8%AC%9B%E8%AB%87%E7%A4%BE> a schema:Organization ;
+  rdfs:label "講談社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q726081> , <http://id.ndl.go.jp/auth/entity/00258003> , <http://ja.dbpedia.org/resource/%E8%AC%9B%E8%AB%87%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%98%9F%E6%B5%B7%E7%A4%BE> a schema:Organization ;
+  rdfs:label "星海社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11512950> , <http://id.ndl.go.jp/auth/entity/001111570> , <http://ja.dbpedia.org/resource/%E6%98%9F%E6%B5%B7%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%82%B2%E3%83%BC%E3%83%88> a schema:Organization ;
+  rdfs:label "クラウドゲート"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11298897> , <http://ja.dbpedia.org/resource/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%82%B2%E3%83%BC%E3%83%88_(%E4%BC%81%E6%A5%AD)> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A1%E3%83%9D%E3%83%AA%E3%82%B9> a schema:Organization ;
+  rdfs:label "アルファポリス"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q17192284> , <http://id.ndl.go.jp/auth/entity/01151974> , <http://ja.dbpedia.org/resource/%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A1%E3%83%9D%E3%83%AA%E3%82%B9> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%85%89%E6%9D%91%E5%9B%B3%E6%9B%B8%E5%87%BA%E7%89%88> a schema:Organization ;
+  rdfs:label "光村図書出版"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11388462> , <http://id.ndl.go.jp/auth/entity/00836636> , <http://ja.dbpedia.org/resource/%E5%85%89%E6%9D%91%E5%9B%B3%E6%9B%B8%E5%87%BA%E7%89%88> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%89%B5%E4%BD%9C%E9%9B%86%E5%9B%A3%E3%83%97%E3%83%AD%E3%83%9F%E3%83%8D%E3%83%B3%E3%82%B9> a schema:Organization ;
+  rdfs:label "創作集団プロミネンス"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%B2%A9%E5%B4%8E%E6%9B%B8%E5%BA%97> a schema:Organization ;
+  rdfs:label "岩崎書店"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11474506> , <http://id.ndl.go.jp/auth/entity/00380172> , <http://ja.dbpedia.org/resource/%E5%B2%A9%E5%B4%8E%E6%9B%B8%E5%BA%97> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%AE%AE%E5%9F%8E%E7%9C%8C%E5%A4%A7%E5%92%8C%E7%94%BA> a schema:Organization ;
+  rdfs:label "宮城県大和町"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q1205377> , <http://id.ndl.go.jp/auth/entity/00304066> , <http://ja.dbpedia.org/resource/%E5%A4%A7%E5%92%8C%E7%94%BA> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%A4%A7%E5%92%8C%E7%94%BA%E6%95%99%E8%82%B2%E5%A7%94%E5%93%A1%E4%BC%9A> a schema:Organization ;
+  rdfs:label "大和町教育委員会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%9C%9D%E6%97%A5%E5%87%BA%E7%89%88%E7%A4%BE> a schema:Organization ;
+  rdfs:label "朝日出版社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11517461> , <http://id.ndl.go.jp/auth/entity/00400586> , <http://ja.dbpedia.org/resource/%E6%9C%9D%E6%97%A5%E5%87%BA%E7%89%88%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%A8%E3%83%97%E3%82%BD%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3> a schema:Organization ;
+  rdfs:label "エプソンジャパン"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%AD%E3%83%A4%E3%83%8E%E3%83%B3%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3> a schema:Organization ;
+  rdfs:label "キヤノンマーケティングジャパン"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11297436> , <http://id.ndl.go.jp/auth/entity/001152340> , <http://ja.dbpedia.org/resource/%E3%82%AD%E3%83%A4%E3%83%8E%E3%83%B3%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E7%BE%8E%E8%A1%93%E6%96%87%E5%8C%96%E5%8D%94%E4%BC%9A> a schema:Organization ;
+  rdfs:label "美術文化協会"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11609364> , <http://ja.dbpedia.org/resource/%E7%BE%8E%E8%A1%93%E6%96%87%E5%8C%96%E5%8D%94%E4%BC%9A> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E9%90%B5%E9%8B%BC%E3%82%B9%E3%83%A9%E3%82%B0%E5%8D%94%E4%BC%9A> a schema:Organization ;
+  rdfs:label "鐵鋼スラグ協会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF> a schema:Organization ;
+  rdfs:label "インターリンク"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0> a schema:Organization ;
+  rdfs:label "シュークリーム"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E7%BE%A4%E9%A6%AC%E5%9C%B0%E5%8C%BA%E7%94%A3%E5%AD%A6%E5%AE%98%E4%BA%A4%E6%B5%81%E4%BC%9A> a schema:Organization ;
+  rdfs:label "群馬地区産学官交流会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E6%96%B0%E8%81%9E%E5%8D%94%E4%BC%9A> a schema:Organization ;
+  rdfs:label "日本新聞協会"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11508220> , <http://id.ndl.go.jp/auth/entity/00264098> , <http://ja.dbpedia.org/resource/%E6%97%A5%E6%9C%AC%E6%96%B0%E8%81%9E%E5%8D%94%E4%BC%9A> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%8F%8C%E8%91%89%E7%A4%BE> a schema:Organization ;
+  rdfs:label "双葉社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q2579061> , <http://id.ndl.go.jp/auth/entity/00283884> , <http://ja.dbpedia.org/resource/%E5%8F%8C%E8%91%89%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E6%BC%AB%E7%94%BB%E5%AE%B6%E5%8D%94%E4%BC%9A> a schema:Organization ;
+  rdfs:label "日本漫画家協会"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q2496450> , <http://id.ndl.go.jp/auth/entity/00705595> , <http://ja.dbpedia.org/resource/%E6%97%A5%E6%9C%AC%E6%BC%AB%E7%94%BB%E5%AE%B6%E5%8D%94%E4%BC%9A> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%83%9E%E3%82%AC%E3%82%B8%E3%83%B3%E3%83%8F%E3%82%A6%E3%82%B9> a schema:Organization ;
+  rdfs:label "マガジンハウス"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11339926> , <http://id.ndl.go.jp/auth/entity/00259180> , <http://ja.dbpedia.org/resource/%E3%83%9E%E3%82%AC%E3%82%B8%E3%83%B3%E3%83%8F%E3%82%A6%E3%82%B9> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%83%9D%E3%83%97%E3%83%A9%E7%A4%BE> a schema:Organization ;
+  rdfs:label "ポプラ社"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q3908386> , <http://id.ndl.go.jp/auth/entity/00421745> , <http://ja.dbpedia.org/resource/%E3%83%9D%E3%83%97%E3%83%A9%E7%A4%BE> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E4%B8%80%E3%83%84%E6%A9%8B%E6%96%87%E8%8A%B8%E6%95%99%E8%82%B2%E6%8C%AF%E8%88%88%E4%BC%9A> a schema:Organization ;
+  rdfs:label "一ツ橋文芸教育振興会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%96%87%E8%97%9D%E6%98%A5%E7%A7%8B> a schema:Organization ;
+  rdfs:label "文藝春秋"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q906927> , <http://ja.dbpedia.org/resource/%E6%96%87%E8%97%9D%E6%98%A5%E7%A7%8B> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E6%96%B0%E6%BD%AE%E6%96%87%E8%8A%B8%E6%8C%AF%E8%88%88%E4%BC%9A> a schema:Organization ;
+  rdfs:label "新潮文芸振興会"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%84%E5%87%BA%E7%89%88> a schema:Organization ;
+  rdfs:label "スターツ出版"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11312055> , <http://id.ndl.go.jp/auth/entity/00360749> , <http://ja.dbpedia.org/resource/%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%84%E5%87%BA%E7%89%88> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E3%83%94%E3%82%AF%E3%82%B7%E3%83%96> a schema:Organization ;
+  rdfs:label "ピクシブ"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#ELEMENTA%20GAMES> a schema:Organization ;
+  rdfs:label "ELEMENTA GAMES"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#COGNOSPHERE> a schema:Organization ;
+  rdfs:label "COGNOSPHERE"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#HaoPlay> a schema:Organization ;
+  rdfs:label "HaoPlay"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%8C%97%E6%92%AD%E7%A3%A8%E7%9C%8C%E6%B0%91%E5%B1%80%E5%8A%A0%E6%9D%B1%E5%9C%9F%E6%9C%A8%E4%BA%8B%E5%8B%99%E6%89%80> a schema:Organization ;
+  rdfs:label "兵庫県北播磨県民局加東土木事務所"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E7%BE%8E%E6%B3%A2%E7%94%BA> a schema:Organization ;
+  rdfs:label "美波町"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q1351153> , <http://id.ndl.go.jp/auth/entity/01043575> , <http://ja.dbpedia.org/resource/%E7%BE%8E%E6%B3%A2%E7%94%BA> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E7%89%9F%E5%B2%90%E7%94%BA> a schema:Organization ;
+  rdfs:label "牟岐町"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q1352217> , <http://id.ndl.go.jp/auth/entity/00372099> , <http://ja.dbpedia.org/resource/%E7%89%9F%E5%B2%90%E7%94%BA> .
+
+<https://sousaku-note.github.io/koubo-ai/org#%E8%83%BD%E4%BB%A3%E5%B8%82> a schema:Organization ;
+  rdfs:label "能代市"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q819587> , <http://id.ndl.go.jp/auth/entity/00295952> , <http://ja.dbpedia.org/resource/%E8%83%BD%E4%BB%A3%E5%B8%82> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%89%B5%E5%85%83SF%E7%9F%AD%E7%B7%A8%E8%B3%9E> a k:Award ;
+  rdfs:label "創元SF短編賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11167668> , <http://ja.dbpedia.org/resource/%E5%89%B5%E5%85%83SF%E7%9F%AD%E7%B7%A8%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%83%8F%E3%83%A4%E3%82%AB%E3%83%AFSF%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "ハヤカワSFコンテスト"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11326737> , <http://ja.dbpedia.org/resource/%E3%83%8F%E3%83%A4%E3%82%AB%E3%83%AF%E3%83%BBSF%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%96%87%E8%97%9D%E8%B3%9E> a k:Award ;
+  rdfs:label "文藝賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q877262> , <http://ja.dbpedia.org/resource/%E6%96%87%E8%97%9D%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8E%E3%81%93%E3%81%AE%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E3%81%8C%E3%81%99%E3%81%94%E3%81%84%EF%BC%81%E3%80%8F%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "『このミステリーがすごい！』大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11256410> , <http://ja.dbpedia.org/resource/%E3%80%8E%E3%81%93%E3%81%AE%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E3%81%8C%E3%81%99%E3%81%94%E3%81%84!%E3%80%8F%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E9%9B%BB%E6%92%83%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "電撃小説大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q619022> , <http://ja.dbpedia.org/resource/%E9%9B%BB%E6%92%83%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%B1%9F%E6%88%B8%E5%B7%9D%E4%B9%B1%E6%AD%A9%E8%B3%9E> a k:Award ;
+  rdfs:label "江戸川乱歩賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q906975> , <http://ja.dbpedia.org/resource/%E6%B1%9F%E6%88%B8%E5%B7%9D%E4%B9%B1%E6%AD%A9%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E8%AA%AC%E3%81%99%E3%81%B0%E3%82%8B%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "小説すばる新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q16143669> , <http://ja.dbpedia.org/resource/%E5%B0%8F%E8%AA%AC%E3%81%99%E3%81%B0%E3%82%8B%E6%96%B0%E4%BA%BA%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%A8%AA%E6%BA%9D%E6%AD%A3%E5%8F%B2%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%EF%BC%86%E3%83%9B%E3%83%A9%E3%83%BC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "横溝正史ミステリ＆ホラー大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11543301> , <http://ja.dbpedia.org/resource/%E6%A8%AA%E6%BA%9D%E6%AD%A3%E5%8F%B2%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA&%E3%83%9B%E3%83%A9%E3%83%BC%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E8%AD%A6%E5%AF%9F%E5%B0%8F%E8%AA%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "警察小説新人賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E9%9B%86%E8%8B%B1%E7%A4%BE%E3%81%BF%E3%82%89%E3%81%84%E6%96%87%E5%BA%AB%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "集英社みらい文庫大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11659333> , <http://ja.dbpedia.org/resource/%E9%9B%86%E8%8B%B1%E7%A4%BE%E3%81%BF%E3%82%89%E3%81%84%E6%96%87%E5%BA%AB%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%82%A2%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "ファンタジア大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q10847148> , <http://ja.dbpedia.org/resource/%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%82%A2%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E9%95%B7%E7%B7%A8%E3%80%91> a k:Award ;
+  rdfs:label "カクヨムコンテスト【長編】"@ja ;
+  schema:isPartOf <http://www.wikidata.org/entity/Q38276543> , <http://ja.dbpedia.org/resource/%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0Web%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E7%9F%AD%E7%B7%A8%E3%80%91> a k:Award ;
+  rdfs:label "カクヨムコンテスト【短編】"@ja ;
+  schema:isPartOf <http://www.wikidata.org/entity/Q38276543> , <http://ja.dbpedia.org/resource/%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0Web%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> .
+
+<https://sousaku-note.github.io/koubo-ai/award#MF%E6%96%87%E5%BA%ABJ%E3%83%A9%E3%82%A4%E3%83%88%E3%83%8E%E3%83%99%E3%83%AB%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "MF文庫Jライトノベル新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q10851544> , <http://ja.dbpedia.org/resource/MF%E6%96%87%E5%BA%ABJ%E3%83%A9%E3%82%A4%E3%83%88%E3%83%8E%E3%83%99%E3%83%AB%E6%96%B0%E4%BA%BA%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E3%81%88%E3%81%8D%E3%83%BB%E3%81%BE%E3%81%A1%E3%83%BB%E6%9C%AA%E6%9D%A5%E3%80%8D%E7%9F%AD%E7%B7%A8SF%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "「えき・まち・未来」短編SF小説コンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%96%B0%E6%BD%AE%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "新潮新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11503626> , <http://ja.dbpedia.org/resource/%E6%96%B0%E6%BD%AE%E6%96%B0%E4%BA%BA%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E7%94%9F%E6%88%90AI%E6%98%A0%E5%83%8F%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%20BLOOM> a k:Award ;
+  rdfs:label "生成AI映像コンテスト BLOOM"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%9F%8E%E7%94%B0%E5%84%AA%20AI%E3%82%AF%E3%83%AA%E3%82%A8%E3%82%A4%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%9A2027> a k:Award ;
+  rdfs:label "城田優 AIクリエイターコンペ2027"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%9B%B8%E5%BA%97%E5%93%A1%E3%81%8C%E9%81%B8%E3%81%B6%E7%B5%B5%E6%9C%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "書店員が選ぶ絵本新人賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#JPS%E5%B1%95> a k:Award ;
+  rdfs:label "JPS展"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#ATF%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%8C%E5%85%B1%E3%81%AB%E7%94%9F%E3%81%8D%E3%82%8B%E3%80%81%E8%BA%AB%E8%BF%91%E3%81%AA1%E3%82%B3%E3%83%9E%E3%80%8D> a k:Award ;
+  rdfs:label "ATFフォトコンテスト「共に生きる、身近な1コマ」"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#KFF%20AWARD> a k:Award ;
+  rdfs:label "KFF AWARD"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E4%BA%94%E6%A2%9D%E5%B8%82%E8%A6%B3%E5%85%89%E5%8D%94%E4%BC%9A%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "五條市観光協会フォトコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#THE%20NEW%20CREATORS%20Photo%20%26%20Movie%20Awards> a k:Award ;
+  rdfs:label "THE NEW CREATORS Photo & Movie Awards"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E6%97%A5%E6%9C%AC%E3%81%AE%E8%87%AA%E7%84%B6%E3%80%8D%E5%86%99%E7%9C%9F%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%EF%BC%88%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E9%83%A8%E9%96%80%EF%BC%89> a k:Award ;
+  rdfs:label "「日本の自然」写真コンテスト（デジタル部門）"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%A4%89%E3%81%AA%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "変な短編小説コンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%81%8B%E3%81%99%E3%81%BF%E3%81%8C%E3%81%86%E3%82%89%E5%B8%82%20%E3%83%AD%E3%82%B4%E3%83%9E%E3%83%BC%E3%82%AF%E5%8B%9F%E9%9B%86> a k:Award ;
+  rdfs:label "かすみがうら市 ロゴマーク募集"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%B2%B3%E5%8E%9F%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "河原イラストコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#ForCreators%20%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "ForCreators クリスマスイラストコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%83%93%E3%83%AB%E3%83%9C%E7%B5%B5%E6%9C%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "ビルボ絵本大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%81%82%E3%81%9F%E3%82%89%E3%81%97%E3%81%84%E5%89%B5%E4%BD%9C%E7%B5%B5%E6%9C%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "あたらしい創作絵本大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%97%A5%E6%9C%AC%E6%96%B0%E8%96%AC%E3%81%93%E3%81%A9%E3%82%82%E6%96%87%E5%AD%A6%E8%B3%9E> a k:Award ;
+  rdfs:label "日本新薬こども文学賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%AF%E3%83%AC%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%A6%E3%82%B9%E5%89%B5%E7%AB%8B50%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%20%E7%B5%B5%E6%9C%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "クレヨンハウス創立50周年記念 絵本大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E6%BC%AB%E7%94%BB%E6%96%B0%E4%BA%BA%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "角川漫画新人大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%83%9E%E3%83%B3%E3%82%AC%E3%83%8E%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "マンガノ大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#OMNI%20TOKYO%EF%BC%88%E5%9B%BD%E9%9A%9BAI%E6%98%A0%E7%94%BB%E7%A5%AD%EF%BC%89> a k:Award ;
+  rdfs:label "OMNI TOKYO（国際AI映画祭）"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%9C%AD%E5%B9%8C%E5%9B%BD%E9%9A%9BAI%E6%98%A0%E7%94%BB%E7%A5%AD> a k:Award ;
+  rdfs:label "札幌国際AI映画祭"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#SDGs%E3%80%8C%E8%AA%B0%E3%81%B2%E3%81%A8%E3%82%8A%E5%8F%96%E3%82%8A%E6%AE%8B%E3%81%95%E3%81%AA%E3%81%84%E3%80%8D%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%EF%BC%88AI%E9%83%A8%E9%96%80%EF%BC%89> a k:Award ;
+  rdfs:label "SDGs「誰ひとり取り残さない」コンテスト（AI部門）"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%81%AB%E3%81%84%E3%81%8C%E3%81%9F%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88> a k:Award ;
+  rdfs:label "にいがたショートストーリープロジェクト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#iCoRP%20%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A2%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "iCoRP アイデアコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%B5%E3%82%A4%E3%83%90%E3%83%BC%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E7%B8%A6%E5%9E%8B%E3%82%A2%E3%83%AF%E3%83%BC%E3%83%89> a k:Award ;
+  rdfs:label "サイバーエージェント縦型アワード"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AAS1%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AA> a k:Award ;
+  rdfs:label "シナリオS1グランプリ"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E7%B4%84%E6%9D%9F%EF%BC%88%E3%83%97%E3%83%AD%E3%83%9F%E3%82%B9%EF%BC%89%E3%82%A8%E3%83%83%E3%82%BB%E3%83%BC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "約束（プロミス）エッセー大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E9%AB%98%E6%A0%A1%E7%94%9F%E3%82%A8%E3%83%83%E3%82%BB%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "高校生エッセイコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E6%97%85%E3%81%A8%E5%B9%B3%E5%92%8C%E3%80%8D%E3%82%A8%E3%83%83%E3%82%BB%E3%82%A4%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "「旅と平和」エッセイ大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#LOD%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8> a k:Award ;
+  rdfs:label "LODチャレンジ"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%B7%9D%E6%9F%B3%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%BC%E3%83%AB%E3%80%8C%E6%B8%8B%E3%81%9B%E3%82%93%E3%80%8D> a k:Award ;
+  rdfs:label "川柳コンクール「渋せん」"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%84%9B%E3%83%A9%E3%83%96%E3%81%8A%E3%81%8B%E3%82%84%E3%81%BE%E5%B7%9D%E6%9F%B3> a k:Award ;
+  rdfs:label "愛ラブおかやま川柳"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E9%8A%AD%E6%B9%AF%E5%B7%9D%E6%9F%B3%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "銭湯川柳コンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%81%9B%E3%82%81%E3%81%A6%E5%B7%9D%E6%9F%B3%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "せめて川柳コンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E8%AA%AC%E7%8F%BE%E4%BB%A3%E9%95%B7%E7%B7%A8%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "小説現代長編新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11463694> , <http://ja.dbpedia.org/resource/%E5%B0%8F%E8%AA%AC%E7%8F%BE%E4%BB%A3%E9%95%B7%E7%B7%A8%E6%96%B0%E4%BA%BA%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E6%96%87%E5%BA%AB%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "角川文庫キャラクター小説大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%98%9F%E6%B5%B7%E7%A4%BEFICTIONS%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "星海社FICTIONS新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q60996223> , <http://ja.dbpedia.org/resource/%E6%98%9F%E6%B5%B7%E7%A4%BEFICTIONS%E6%96%B0%E4%BA%BA%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E5%AD%A6%E9%A4%A8%E3%83%A9%E3%82%A4%E3%83%88%E3%83%8E%E3%83%99%E3%83%AB%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "小学館ライトノベル大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11459623> , <http://ja.dbpedia.org/resource/%E5%B0%8F%E5%AD%A6%E9%A4%A8%E3%83%A9%E3%82%A4%E3%83%88%E3%83%8E%E3%83%99%E3%83%AB%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%83%8D%E3%83%83%E3%83%88%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "ネット小説大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q105742095> , <http://ja.dbpedia.org/resource/%E3%83%8D%E3%83%83%E3%83%88%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E8%AC%9B%E8%AB%87%E7%A4%BE%E3%83%A9%E3%83%8E%E3%83%99%E6%96%87%E5%BA%AB%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "講談社ラノベ文庫新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q17991010> , <http://ja.dbpedia.org/resource/%E8%AC%9B%E8%AB%87%E7%A4%BE%E3%83%A9%E3%83%8E%E3%83%99%E6%96%87%E5%BA%AB%E6%96%B0%E4%BA%BA%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%81%8B%E6%84%9B%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "恋愛小説大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E9%A3%9B%E3%81%B6%E6%95%99%E5%AE%A4%E3%80%8D%E4%BD%9C%E5%93%81%E5%8B%9F%E9%9B%86> a k:Award ;
+  rdfs:label "「飛ぶ教室」作品募集"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E7%A6%8F%E5%B3%B6%E6%AD%A3%E5%AE%9F%E8%A8%98%E5%BF%B5SF%E7%AB%A5%E8%A9%B1%E8%B3%9E> a k:Award ;
+  rdfs:label "福島正実記念SF童話賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11593155> , <http://ja.dbpedia.org/resource/%E7%A6%8F%E5%B3%B6%E6%AD%A3%E5%AE%9F%E8%A8%98%E5%BF%B5SF%E7%AB%A5%E8%A9%B1%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%8E%9F%E9%98%BF%E4%BD%90%E7%B7%92%E8%B3%9E> a k:Award ;
+  rdfs:label "原阿佐緒賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%81%8A%E3%82%A6%E3%83%81de%E4%BF%B3%E5%8F%A5%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "おウチde俳句大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%A8%E3%83%97%E3%82%BD%E3%83%B3%E3%83%95%E3%82%A9%E3%83%88%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AA> a k:Award ;
+  rdfs:label "エプソンフォトグランプリ"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#Canon%20ID%20%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "Canon ID フォトコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E7%BE%8E%E8%A1%93%E6%96%87%E5%8C%96%E5%B1%95%EF%BC%88%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E9%83%A8%E9%96%80%EF%BC%89> a k:Award ;
+  rdfs:label "美術文化展（デジタル部門）"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E9%89%84%E9%8B%BC%E3%82%B9%E3%83%A9%E3%82%B0%E8%A3%BD%E5%93%81%E3%81%A8%E6%B5%B7%E3%81%A8%E6%A3%AE%E3%80%8D%E3%82%A2%E3%83%BC%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "「鉄鋼スラグ製品と海と森」アートコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%AA%E3%82%BF%E3%82%AF%E5%B7%9D%E6%9F%B3%E5%85%AC%E5%BC%8F%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%8C%AB%E8%80%B3%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%EF%BC%88%E3%81%AB%E3%82%83%E3%81%93%E5%BC%8F%E9%83%A8%EF%BC%89> a k:Award ;
+  rdfs:label "オタク川柳公式キャラクター猫耳コンテスト（にゃこ式部）"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%85%AB%E5%92%AB%E7%83%8F%E6%9D%AF> a k:Award ;
+  rdfs:label "八咫烏杯"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#OUR%20FEEL%E6%BC%AB%E7%94%BB%E8%B3%9E> a k:Award ;
+  rdfs:label "OUR FEEL漫画賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E7%BE%A4%E9%A6%AC%E5%9C%B0%E5%8C%BA%E7%94%A3%E5%AD%A6%E5%AE%98%E4%BA%A4%E6%B5%81%E4%BC%9A%20%E5%85%AC%E5%BC%8F%E3%83%AD%E3%82%B4%E3%83%9E%E3%83%BC%E3%82%AF%E5%8B%9F%E9%9B%86> a k:Award ;
+  rdfs:label "群馬地区産学官交流会 公式ロゴマーク募集"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%81%84%E3%81%A3%E3%81%97%E3%82%87%E3%81%AB%E8%AA%AD%E3%82%82%E3%81%86%EF%BC%81%E6%96%B0%E8%81%9E%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%BC%E3%83%AB> a k:Award ;
+  rdfs:label "いっしょに読もう！新聞コンクール"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%83%9F%E3%82%AB%E3%82%BC%E8%B3%9E> a k:Award ;
+  rdfs:label "カミカゼ賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%97%A5%E6%9C%AC%E6%BC%AB%E7%94%BB%E5%AE%B6%E5%8D%94%E4%BC%9A%E8%B3%9E> a k:Award ;
+  rdfs:label "日本漫画家協会賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q6156545> , <http://ja.dbpedia.org/resource/%E6%97%A5%E6%9C%AC%E6%BC%AB%E7%94%BB%E5%AE%B6%E5%8D%94%E4%BC%9A%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E5%AD%A6%E9%A4%A8%E6%96%B0%E4%BA%BA%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "小学館新人コミック大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11459629> , <http://ja.dbpedia.org/resource/%E5%B0%8F%E5%AD%A6%E9%A4%A8%E6%96%B0%E4%BA%BA%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#anan%C3%97SHURO%E6%96%B0%E4%BD%9C%E3%83%9E%E3%83%B3%E3%82%AC%E8%B3%9E> a k:Award ;
+  rdfs:label "anan×SHURO新作マンガ賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%B0%91%E5%B9%B4%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%97%EF%BC%8B%E6%BC%AB%E7%94%BB%E8%B3%9E> a k:Award ;
+  rdfs:label "少年ジャンプ＋漫画賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E8%B6%85%E3%83%A9%E3%83%8E%E3%83%99GP%EF%BC%88%E8%B6%85%E3%83%BB%E6%96%B0%E4%BA%BA%E9%83%A8%E9%96%80%EF%BC%89> a k:Award ;
+  rdfs:label "超ラノベGP（超・新人部門）"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E3%83%AB%E3%83%93%E3%83%BC%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "角川ルビー小説大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%9C%88%E4%BE%8B%E8%B3%9EA-1%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AA> a k:Award ;
+  rdfs:label "月例賞A-1グランプリ"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%B0%91%E5%B9%B4%E3%83%9E%E3%82%AC%E3%82%B8%E3%83%B3%E6%96%B0%E4%BA%BA%E6%BC%AB%E7%94%BB%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "少年マガジン新人漫画大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%89%8B%E5%A1%9A%E8%B3%9E%E3%83%BB%E8%B5%A4%E5%A1%9A%E8%B3%9E> a k:Award ;
+  rdfs:label "手塚賞・赤塚賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%83%9D%E3%83%97%E3%83%A9%E7%A4%BE%E5%B0%8F%E8%AA%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "ポプラ社小説新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q17219455> , <http://ja.dbpedia.org/resource/%E3%83%9D%E3%83%97%E3%83%A9%E7%A4%BE%E5%B0%8F%E8%AA%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E9%9B%86%E8%8B%B1%E7%A4%BE%E3%83%8E%E3%83%99%E3%83%AB%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "集英社ノベル大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%96%B0%E6%BD%AE%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "新潮ミステリー大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q17217749> , <http://ja.dbpedia.org/resource/%E6%96%B0%E6%BD%AE%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%96%87%E5%AD%B8%E7%95%8C%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "文學界新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q11499935> , <http://ja.dbpedia.org/resource/%E6%96%87%E5%AD%B8%E7%95%8C%E6%96%B0%E4%BA%BA%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%97%A5%E6%9C%AC%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%E3%83%8E%E3%83%99%E3%83%AB%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "日本ファンタジーノベル大賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q6156617> , <http://ja.dbpedia.org/resource/%E6%97%A5%E6%9C%AC%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%E3%83%8E%E3%83%99%E3%83%AB%E5%A4%A7%E8%B3%9E> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "キャラクター短編小説コンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#noicomi%E3%83%9E%E3%83%B3%E3%82%AC%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "noicomiマンガシナリオ大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E4%BB%8A%EF%BC%81%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84BL%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "今！読みたいBL小説大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%83%AB%E3%83%B4%E3%82%A7%E3%83%AA%E3%82%A2%E7%95%B0%E4%B8%96%E7%95%8CBL%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "ルヴェリア異世界BL小説大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%9F%B7%E7%AD%86%E5%BF%9C%E6%8F%B4%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%80%9C%E7%86%B1%E3%80%9C> a k:Award ;
+  rdfs:label "執筆応援プロジェクト〜熱〜"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E7%99%BD%E9%8A%80%E3%81%AE%E5%9F%8E%E3%80%8D%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "「白銀の城」イラストコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8E%E3%82%BC%E3%83%B3%E3%83%AC%E3%82%B9%E3%82%BE%E3%83%BC%E3%83%B3%E3%82%BC%E3%83%AD%E3%80%8F%C3%97%E3%80%8E%E5%B4%A9%E5%A3%8A%EF%BC%9A%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%AC%E3%82%A4%E3%83%AB%E3%80%8F%E3%82%B3%E3%83%A9%E3%83%9C%E8%A8%98%E5%BF%B5%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "『ゼンレスゾーンゼロ』×『崩壊：スターレイル』コラボ記念イラストコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8E%E3%83%89%E3%83%BC%E3%83%AB%E3%82%BA%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%83%A9%E3%82%A4%E3%83%B32%EF%BC%9A%E3%82%A8%E3%82%AF%E3%82%B7%E3%83%AA%E3%82%A6%E3%83%A0%E3%80%8F2%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "『ドールズフロントライン2：エクシリウム』2周年記念イラストコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%8C%97%E3%81%AF%E3%82%8A%E3%81%BE%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "北はりまインフラフォトコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%80%8E%E7%89%9F%E5%B2%90%E7%94%BA%C3%97%E7%BE%8E%E6%B3%A2%E7%94%BA%E3%80%8F%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "『牟岐町×美波町』フォトコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E3%81%8D%E3%81%BF%E3%81%BE%E3%81%A1%E3%81%AE%E9%87%8C%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> a k:Award ;
+  rdfs:label "きみまちの里フォトコンテスト"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E3%83%93%E3%83%BC%E3%83%B3%E3%82%BA%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "角川ビーンズ小説大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E8%AA%AC%20%E9%87%8E%E6%80%A7%E6%99%82%E4%BB%A3%20%E6%96%B0%E4%BA%BA%E8%B3%9E> a k:Award ;
+  rdfs:label "小説 野性時代 新人賞"@ja ;
+  owl:sameAs <http://www.wikidata.org/entity/Q142663444> .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%96%B0%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%E3%82%A8%E3%83%83%E3%82%BB%E3%82%A4%E3%83%97%E3%83%81%E5%A4%A7%E8%B3%9E> a k:Award ;
+  rdfs:label "新コミックエッセイプチ大賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/award#%E6%9C%88%E5%88%8A%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%E3%83%95%E3%83%A9%E3%83%83%E3%83%91%E3%83%BC%20%E6%9C%88%E4%BE%8B%E8%B3%9E> a k:Award ;
+  rdfs:label "月刊コミックフラッパー 月例賞"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a001> a k:Koubo ;
+  rdfs:label "創元SF短編賞 第18回"@ja ;
+  schema:name "創元SF短編賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%89%B5%E5%85%83SF%E7%9F%AD%E7%B7%A8%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%9D%B1%E4%BA%AC%E5%89%B5%E5%85%83%E7%A4%BE> ;
+  k:genre "短編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-12"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "ほとんどをAIで生成した作品は1人1作まで"@ja ;
+  k:edition "第18回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "梗概の後"@ja ;
+  k:record "開示を求める場合あり"@ja ;
+  dct:source <https://www.tsogen.co.jp/award/sfss/18th/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a002> a k:Koubo ;
+  rdfs:label "ハヤカワSFコンテスト 第15回"@ja ;
+  schema:name "ハヤカワSFコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%83%8F%E3%83%A4%E3%82%AB%E3%83%AFSF%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%97%A9%E5%B7%9D%E6%9B%B8%E6%88%BF> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "利用範囲を限る文言はない。使用による責任は応募者が負う"@ja ;
+  k:edition "第15回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "梗概の末尾"@ja ;
+  k:record "保存が必要"@ja ;
+  dct:source <https://www.hayakawa-online.co.jp/literary_prize/sf> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a003> a k:Koubo ;
+  rdfs:label "文藝賞 第64回"@ja ;
+  schema:name "文藝賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%96%87%E8%97%9D%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%B2%B3%E5%87%BA%E6%9B%B8%E6%88%BF%E6%96%B0%E7%A4%BE> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "利用範囲を限る文言はない"@ja ;
+  k:edition "第64回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "略歴"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.kawade.co.jp/smp/bungei_award.html> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a004> a k:Koubo ;
+  rdfs:label "『このミステリーがすごい！』大賞 第26回"@ja ;
+  schema:name "『このミステリーがすごい！』大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8E%E3%81%93%E3%81%AE%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E3%81%8C%E3%81%99%E3%81%94%E3%81%84%EF%BC%81%E3%80%8F%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%AE%9D%E5%B3%B6%E7%A4%BE> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-05-31"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "AIが生成した文章を用いた原稿は不可"@ja ;
+  k:edition "第26回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募書類の末尾"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://konomys.jp/outline/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a005> a k:Koubo ;
+  rdfs:label "電撃小説大賞 第34回"@ja ;
+  schema:name "電撃小説大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E9%9B%BB%E6%92%83%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-04-10"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "誤字の確認・表現の整え・アイデア出しなどに限る"@ja ;
+  k:edition "第34回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "本文の最後（カクヨム応募は作品説明）"@ja ;
+  k:record "開示を求める場合あり"@ja ;
+  dct:source <https://dengekitaisho.jp/novel/apply.html> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a006> a k:Koubo ;
+  rdfs:label "江戸川乱歩賞 第73回"@ja ;
+  schema:name "江戸川乱歩賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%B1%9F%E6%88%B8%E5%B7%9D%E4%B9%B1%E6%AD%A9%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E6%8E%A8%E7%90%86%E4%BD%9C%E5%AE%B6%E5%8D%94%E4%BC%9A> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "プロット作成や文章表現の支援を例示。本文生成への直接の言及はない"@ja ;
+  k:edition "第73回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "原稿の冒頭"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://tree-novel.com/works/episode/d12d3d33d5a7c475ae5c8a59a8d16771.html> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a007> a k:Koubo ;
+  rdfs:label "小説すばる新人賞 第40回"@ja ;
+  schema:name "小説すばる新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E8%AA%AC%E3%81%99%E3%81%B0%E3%82%8B%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E9%9B%86%E8%8B%B1%E7%A4%BE> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "当日24時まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "部分的な使用を想定した規定。本文生成への直接の言及はない"@ja ;
+  k:edition "第40回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "Web応募フォームの備考欄"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://syousetsu-subaru.shueisha.co.jp/sinjinsyo/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a008> a k:Koubo ;
+  rdfs:label "横溝正史ミステリ＆ホラー大賞 第48回"@ja ;
+  schema:name "横溝正史ミステリ＆ホラー大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%A8%AA%E6%BA%9D%E6%AD%A3%E5%8F%B2%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%EF%BC%86%E3%83%9B%E3%83%A9%E3%83%BC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-09-30"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "プロット作成や表現チェックの補助は不可としない"@ja ;
+  k:edition "第48回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募者情報の所定の欄"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://kadobun.jp/awards/yokomizo/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a009> a k:Koubo ;
+  rdfs:label "警察小説新人賞 第6回"@ja ;
+  schema:name "警察小説新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E8%AD%A6%E5%AF%9F%E5%B0%8F%E8%AA%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%B0%8F%E5%AD%A6%E9%A4%A8> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-02-15"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・Webは23:59"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIの使用を禁止"@ja ;
+  k:edition "第6回"@ja ;
+  dct:source <https://shosetsu-maru.com/pr/keisatsu-shosetsu/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a010> a k:Koubo ;
+  rdfs:label "集英社みらい文庫大賞 第17回"@ja ;
+  schema:name "集英社みらい文庫大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E9%9B%86%E8%8B%B1%E7%A4%BE%E3%81%BF%E3%82%89%E3%81%84%E6%96%87%E5%BA%AB%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E9%9B%86%E8%8B%B1%E7%A4%BE> ;
+  k:genre "児童小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-29"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募要項のページにAIの記載が見当たらない"@ja ;
+  k:edition "第17回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://miraibunko.jp/award/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a011> a k:Koubo ;
+  rdfs:label "ファンタジア大賞 第40回後期"@ja ;
+  schema:name "ファンタジア大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%82%A2%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "ライトノベル"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-02-28"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募要項のページにAIの記載が見当たらない"@ja ;
+  k:edition "第40回後期"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.fantasiataisho.com/guideline/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a012> a k:Koubo ;
+  rdfs:label "カクヨムコンテスト【長編】 第12回"@ja ;
+  schema:name "カクヨムコンテスト【長編】"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E9%95%B7%E7%B7%A8%E3%80%91> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "Web小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-02-01"^^xsd:date ;
+  k:deadlineNote "11:59まで"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "AIの利用量に応じた3種類のタグを付ける"@ja ;
+  k:edition "第12回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "作品のタグ"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://kakuyomu.jp/contests/kakuyomu_contest_12/detail> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a013> a k:Koubo ;
+  rdfs:label "カクヨムコンテスト【短編】 第12回"@ja ;
+  schema:name "カクヨムコンテスト【短編】"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E7%9F%AD%E7%B7%A8%E3%80%91> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "Web小説・エッセイ"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-02-01"^^xsd:date ;
+  k:deadlineNote "11:59まで"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "AIの利用量に応じた3種類のタグを付ける"@ja ;
+  k:edition "第12回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "作品のタグ"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://kakuyomu.jp/contests/kakuyomu_contest_short_12/detail> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja ;
+  rdfs:seeAlso <https://hidetohiranuma.github.io/ai-rules-lod/call/c020> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a014> a k:Koubo ;
+  rdfs:label "MF文庫Jライトノベル新人賞 第23回"@ja ;
+  schema:name "MF文庫Jライトノベル新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#MF%E6%96%87%E5%BA%ABJ%E3%83%A9%E3%82%A4%E3%83%88%E3%83%8E%E3%83%99%E3%83%AB%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "ライトノベル"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2026-12-31"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "誤字の確認・表現の整え・アイデア出しなどに限る"@ja ;
+  k:edition "第23回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォームの備考欄"@ja ;
+  k:record "保存が必要"@ja ;
+  dct:source <https://promo.kadokawa.co.jp/mfbunkoj/rookie/award/apply/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a015> a k:Koubo ;
+  rdfs:label "「えき・まち・未来」短編SF小説コンテスト"@ja ;
+  schema:name "「えき・まち・未来」短編SF小説コンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E3%81%88%E3%81%8D%E3%83%BB%E3%81%BE%E3%81%A1%E3%83%BB%E6%9C%AA%E6%9D%A5%E3%80%8D%E7%9F%AD%E7%B7%A8SF%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E4%BA%AC%E7%8E%8B%E9%9B%BB%E9%89%84> , <https://sousaku-note.github.io/koubo-ai/org#Nola> ;
+  k:genre "短編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-12"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "アイデア出し・校正・調査は可。出力をそのまま出すのは禁止"@ja ;
+  k:disclosure "求められた場合"@ja ;
+  k:record "保存が必要"@ja ;
+  dct:source <https://contest.nola-novel.com/keio-2026/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a016> a k:Koubo ;
+  rdfs:label "新潮新人賞 第59回"@ja ;
+  schema:name "新潮新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%96%B0%E6%BD%AE%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%96%B0%E6%BD%AE%E7%A4%BE> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・Webは24時まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募要項のページにAIの記載が見当たらない"@ja ;
+  k:edition "第59回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.shinchosha.co.jp/prizes/shinjinsho/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a017> a k:Koubo ;
+  rdfs:label "生成AI映像コンテスト BLOOM 第1回"@ja ;
+  schema:name "生成AI映像コンテスト BLOOM"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E7%94%9F%E6%88%90AI%E6%98%A0%E5%83%8F%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%20BLOOM> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%B7%E3%83%BC%E3%82%B9%E3%83%AA%E3%83%BC%E3%83%95%E3%82%A3%E3%83%AB%E3%83%A0> , <https://sousaku-note.github.io/koubo-ai/org#LightKing> ;
+  k:genre "映像"@ja ;
+  k:field "映像"@ja ;
+  k:deadline "2027-02-08"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "生成AIを主要な要素として使うことが条件"@ja ;
+  k:edition "第1回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォーム"@ja ;
+  k:record "開示を求める場合あり"@ja ;
+  dct:source <https://bloom-aicontest.com/guidelines> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a018> a k:Koubo ;
+  rdfs:label "城田優 AIクリエイターコンペ2027"@ja ;
+  schema:name "城田優 AIクリエイターコンペ2027"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%9F%8E%E7%94%B0%E5%84%AA%20AI%E3%82%AF%E3%83%AA%E3%82%A8%E3%82%A4%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%9A2027> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%B5%B7%E9%A6%AC> ;
+  k:genre "映像"@ja ;
+  k:field "映像"@ja ;
+  k:deadline "2027-01-11"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "映像制作での使用が条件。配布音源をAIに読み込ませるのは禁止。規約の全文は未確認"@ja ;
+  k:disclosure "記載を確認できず"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://yu-shirota.jp/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a019> a k:Koubo ;
+  rdfs:label "書店員が選ぶ絵本新人賞 2027"@ja ;
+  schema:name "書店員が選ぶ絵本新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%9B%B8%E5%BA%97%E5%93%A1%E3%81%8C%E9%81%B8%E3%81%B6%E7%B5%B5%E6%9C%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E8%AA%AD%E5%A3%B2%E6%96%B0%E8%81%9E%E7%A4%BE> , <https://sousaku-note.github.io/koubo-ai/org#%E4%B8%AD%E5%A4%AE%E5%85%AC%E8%AB%96%E6%96%B0%E7%A4%BE> ;
+  k:genre "絵本"@ja ;
+  k:field "絵本・童話"@ja ;
+  k:deadline "2027-02-28"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "創作のどの過程でも生成AIの利用は不可"@ja ;
+  k:edition "2027"@ja ;
+  dct:source <https://compe.japandesign.ne.jp/ehon-yomiuri-shinjin-2027/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公募サイト（原文は未確認）"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a020> a k:Koubo ;
+  rdfs:label "JPS展 第52回"@ja ;
+  schema:name "JPS展"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#JPS%E5%B1%95> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E5%86%99%E7%9C%9F%E5%AE%B6%E5%8D%94%E4%BC%9A> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-01-12"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "画像生成AIを使った作品は受け付けない"@ja ;
+  k:edition "第52回"@ja ;
+  k:record "入賞者は元データの提出を求められる場合あり"@ja ;
+  dct:source <https://www.jps.gr.jp/2027jpsten_oubo/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a021> a k:Koubo ;
+  rdfs:label "ATFフォトコンテスト「共に生きる、身近な1コマ」 2027"@ja ;
+  schema:name "ATFフォトコンテスト「共に生きる、身近な1コマ」"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#ATF%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%8C%E5%85%B1%E3%81%AB%E7%94%9F%E3%81%8D%E3%82%8B%E3%80%81%E8%BA%AB%E8%BF%91%E3%81%AA1%E3%82%B3%E3%83%9E%E3%80%8D> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%B3%95%E5%8B%99%E7%9C%81> , <https://sousaku-note.github.io/koubo-ai/org#%E5%87%BA%E5%85%A5%E5%9B%BD%E5%9C%A8%E7%95%99%E7%AE%A1%E7%90%86%E5%BA%81> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-01-05"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIで作成した作品とAIで大幅に加工した作品は不可。明るさなどの補正は可"@ja ;
+  k:edition "2027"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://alltfes.jp/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a022> a k:Koubo ;
+  rdfs:label "KFF AWARD 第5回"@ja ;
+  schema:name "KFF AWARD"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#KFF%20AWARD> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KFF%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-01-15"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIで作成した画像と主要な被写体や場面をAIで作った画像は不可"@ja ;
+  k:edition "第5回"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.karuizawafotofest.jp/submit> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a023> a k:Koubo ;
+  rdfs:label "五條市観光協会フォトコンテスト"@ja ;
+  schema:name "五條市観光協会フォトコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E4%BA%94%E6%A2%9D%E5%B8%82%E8%A6%B3%E5%85%89%E5%8D%94%E4%BC%9A%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E4%BA%94%E6%A2%9D%E5%B8%82%E8%A6%B3%E5%85%89%E5%8D%94%E4%BC%9A> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-01-10"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AI生成画像による作品は不可"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.gojo.ne.jp/g-kanko/photocon.html> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a024> a k:Koubo ;
+  rdfs:label "THE NEW CREATORS Photo & Movie Awards"@ja ;
+  schema:name "THE NEW CREATORS Photo & Movie Awards"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#THE%20NEW%20CREATORS%20Photo%20%26%20Movie%20Awards> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%BD%E3%83%8B%E3%83%BC%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0> ;
+  k:genre "写真・映像"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-03-15"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIで生成した画像と全編CG（AI生成を含む）の映像は不可"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.sony.jp/camera/the_new_creators/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a025> a k:Koubo ;
+  rdfs:label "「日本の自然」写真コンテスト（デジタル部門） 第44回"@ja ;
+  schema:name "「日本の自然」写真コンテスト（デジタル部門）"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E6%97%A5%E6%9C%AC%E3%81%AE%E8%87%AA%E7%84%B6%E3%80%8D%E5%86%99%E7%9C%9F%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%EF%BC%88%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E9%83%A8%E9%96%80%EF%BC%89> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%9C%9D%E6%97%A5%E6%96%B0%E8%81%9E%E7%A4%BE> , <https://sousaku-note.github.io/koubo-ai/org#%E5%85%A8%E6%97%A5%E6%9C%AC%E5%86%99%E7%9C%9F%E9%80%A3%E7%9B%9F> , <https://sousaku-note.github.io/koubo-ai/org#%E6%A3%AE%E6%9E%97%E6%96%87%E5%8C%96%E5%8D%94%E4%BC%9A> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "画像生成AIで生成した画像は不可。プリント部門は3月23日必着"@ja ;
+  k:edition "第44回"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.photo-asahi.com/contest/1/1600/entry/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a026> a k:Koubo ;
+  rdfs:label "変な短編小説コンテスト"@ja ;
+  schema:name "変な短編小説コンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%A4%89%E3%81%AA%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%83%8E%E3%83%99%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97%EF%BC%8B> ;
+  k:genre "短編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "AI利用区分が「AI生成作品」の作品は参加できない"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "作品のAI利用区分の設定"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://novelup.plus/event/henna-short-story/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a027> a k:Koubo ;
+  rdfs:label "かすみがうら市 ロゴマーク募集"@ja ;
+  schema:name "かすみがうら市 ロゴマーク募集"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%81%8B%E3%81%99%E3%81%BF%E3%81%8C%E3%81%86%E3%82%89%E5%B8%82%20%E3%83%AD%E3%82%B4%E3%83%9E%E3%83%BC%E3%82%AF%E5%8B%9F%E9%9B%86> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%81%8B%E3%81%99%E3%81%BF%E3%81%8C%E3%81%86%E3%82%89%E5%B8%82> ;
+  k:genre "ロゴ"@ja ;
+  k:field "その他"@ja ;
+  k:deadline "2027-02-22"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIを使って制作した作品は不可"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.city.kasumigaura.lg.jp/page/page020519.html> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a028> a k:Koubo ;
+  rdfs:label "河原イラストコンテスト 2027"@ja ;
+  schema:name "河原イラストコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%B2%B3%E5%8E%9F%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%B2%B3%E5%8E%9F%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%83%BB%E3%82%A2%E3%83%BC%E3%83%88%E5%B0%82%E9%96%80%E5%AD%A6%E6%A0%A1> ;
+  k:genre "イラスト"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-01-24"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIを使った作品は不可。対象は四国内の高校生"@ja ;
+  k:edition "2027"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://idea.kawahara.ac.jp/news/22821/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a029> a k:Koubo ;
+  rdfs:label "ForCreators クリスマスイラストコンテスト 2026"@ja ;
+  schema:name "ForCreators クリスマスイラストコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#ForCreators%20%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#ForCreators> ;
+  k:genre "イラスト"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2026-12-31"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIを使って制作した作品は審査の対象外"@ja ;
+  k:edition "2026"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://forcreators.jp/features/winter-illust-contest-2026> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a030> a k:Koubo ;
+  rdfs:label "ビルボ絵本大賞 第9回"@ja ;
+  schema:name "ビルボ絵本大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%83%93%E3%83%AB%E3%83%9C%E7%B5%B5%E6%9C%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%83%93%E3%83%AB%E3%83%9C> ;
+  k:genre "絵本"@ja ;
+  k:field "絵本・童話"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "制作の一部でも生成AIを使った作品は不可"@ja ;
+  k:edition "第9回"@ja ;
+  dct:source <https://www.bilbo.co.jp/ehontaisho/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a031> a k:Koubo ;
+  rdfs:label "あたらしい創作絵本大賞 第18回"@ja ;
+  schema:name "あたらしい創作絵本大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%81%82%E3%81%9F%E3%82%89%E3%81%97%E3%81%84%E5%89%B5%E4%BD%9C%E7%B5%B5%E6%9C%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%A2%85%E8%8A%B1%E5%85%90%E7%AB%A5%E6%96%87%E5%AD%A6%E3%83%BB%E7%B5%B5%E6%9C%AC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC> ;
+  k:genre "絵本"@ja ;
+  k:field "絵本・童話"@ja ;
+  k:deadline "2027-02-27"^^xsd:date ;
+  k:deadlineNote "必着（受付は2月15日から）"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "文章・画像の生成AIの使用を禁止"@ja ;
+  k:edition "第18回"@ja ;
+  dct:source <https://mv.baika.ac.jp/ehoncenter/contest-youkou.htm> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a032> a k:Koubo ;
+  rdfs:label "日本新薬こども文学賞 第19回"@ja ;
+  schema:name "日本新薬こども文学賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%97%A5%E6%9C%AC%E6%96%B0%E8%96%AC%E3%81%93%E3%81%A9%E3%82%82%E6%96%87%E5%AD%A6%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E6%96%B0%E8%96%AC> ;
+  k:genre "童話・絵画"@ja ;
+  k:field "絵本・童話"@ja ;
+  k:deadline "2027-02-11"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIを利用した作品は選考の対象外"@ja ;
+  k:edition "第19回"@ja ;
+  dct:source <https://kodomo-bungaku.jp/invite/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a033> a k:Koubo ;
+  rdfs:label "クレヨンハウス創立50周年記念 絵本大賞"@ja ;
+  schema:name "クレヨンハウス創立50周年記念 絵本大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AF%E3%83%AC%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%A6%E3%82%B9%E5%89%B5%E7%AB%8B50%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%20%E7%B5%B5%E6%9C%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%AF%E3%83%AC%E3%83%A8%E3%83%B3%E3%83%8F%E3%82%A6%E3%82%B9> ;
+  k:genre "絵本"@ja ;
+  k:field "絵本・童話"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "受付は3月1日から"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "文と絵の制作に生成AIを使うことは一切不可"@ja ;
+  dct:source <https://www.crayonhouse.co.jp/shop/pg/1crayon50-ehontaisyo/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja ;
+  rdfs:seeAlso <https://hidetohiranuma.github.io/ai-rules-lod/call/c011> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a034> a k:Koubo ;
+  rdfs:label "角川漫画新人大賞 第36回"@ja ;
+  schema:name "角川漫画新人大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E6%BC%AB%E7%94%BB%E6%96%B0%E4%BA%BA%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-02-28"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・Webは18:00まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "おもに生成AIで制作した作品は対象外。補助で使った場合は目的と範囲を明記"@ja ;
+  k:edition "第36回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "要項で確認"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://promo.kadokawa.co.jp/kadokawamanga/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a035> a k:Koubo ;
+  rdfs:label "マンガノ大賞 第4回"@ja ;
+  schema:name "マンガノ大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%83%9E%E3%83%B3%E3%82%AC%E3%83%8E%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%81%AF%E3%81%A6%E3%81%AA> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-02-24"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページ・応募規約・利用ガイドラインにAIの記載が見当たらない"@ja ;
+  k:edition "第4回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://manga-no.com/mangano_award_4th> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a036> a k:Koubo ;
+  rdfs:label "OMNI TOKYO（国際AI映画祭） 2027"@ja ;
+  schema:name "OMNI TOKYO（国際AI映画祭）"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#OMNI%20TOKYO%EF%BC%88%E5%9B%BD%E9%9A%9BAI%E6%98%A0%E7%94%BB%E7%A5%AD%EF%BC%89> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#OMNI%20TOKYO> ;
+  k:genre "映像"@ja ;
+  k:field "映像"@ja ;
+  k:deadline "2027-01-01"^^xsd:date ;
+  k:deadlineNote "16:59まで"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "生成AIを活用した映像が対象。使った主なAIツールと工程を開示する。画質の補正だけにAIを使った作品は対象外"@ja ;
+  k:edition "2027"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォーム"@ja ;
+  k:record "求められた場合に提出"@ja ;
+  dct:source <https://www.omnitokyo.com/2027/ai-policy> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a037> a k:Koubo ;
+  rdfs:label "札幌国際AI映画祭 2027"@ja ;
+  schema:name "札幌国際AI映画祭"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%9C%AD%E5%B9%8C%E5%9B%BD%E9%9A%9BAI%E6%98%A0%E7%94%BB%E7%A5%AD> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%9C%AD%E5%B9%8C%E5%9B%BD%E9%9A%9BAI%E6%98%A0%E7%94%BB%E7%A5%AD%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> ;
+  k:genre "映像"@ja ;
+  k:field "映像"@ja ;
+  k:deadline "2027-02-28"^^xsd:date ;
+  k:deadlineNote "16:59まで"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "生成AIの映像を一部でも使うことが条件。応募料10米ドル"@ja ;
+  k:edition "2027"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募時の提出物"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.sapporo-ai.com/submit.html> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a038> a k:Koubo ;
+  rdfs:label "SDGs「誰ひとり取り残さない」コンテスト（AI部門） 第7回"@ja ;
+  schema:name "SDGs「誰ひとり取り残さない」コンテスト（AI部門）"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#SDGs%E3%80%8C%E8%AA%B0%E3%81%B2%E3%81%A8%E3%82%8A%E5%8F%96%E3%82%8A%E6%AE%8B%E3%81%95%E3%81%AA%E3%81%84%E3%80%8D%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%EF%BC%88AI%E9%83%A8%E9%96%80%EF%BC%89> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#SDGs%E3%80%8C%E8%AA%B0%E3%81%B2%E3%81%A8%E3%82%8A%E5%8F%96%E3%82%8A%E6%AE%8B%E3%81%95%E3%81%AA%E3%81%84%E3%80%8D%E5%B0%8F%E8%AB%96%E6%96%87%EF%BC%8F%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%EF%BC%8FAI%20%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%882026%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> ;
+  k:genre "文章・イラスト・映像"@ja ;
+  k:field "その他"@ja ;
+  k:deadline "2027-01-01"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "AIを主な道具として使った作品が対象。26歳以下に限る"@ja ;
+  k:edition "第7回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "制作メモ（400字以内）"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://nogezaka-glocal.com/sdg7/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a039> a k:Koubo ;
+  rdfs:label "にいがたショートストーリープロジェクト 2027"@ja ;
+  schema:name "にいがたショートストーリープロジェクト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%81%AB%E3%81%84%E3%81%8C%E3%81%9F%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#WAVE%20CREATION> ;
+  k:genre "短編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-02-28"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "一部または全部にAIを使った作品も可。使った工程の概要を書く"@ja ;
+  k:edition "2027"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "作品の冒頭か末尾または応募フォーム"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.wavecreation.jp/story/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a040> a k:Koubo ;
+  rdfs:label "iCoRP アイデアコンテスト 第1回"@ja ;
+  schema:name "iCoRP アイデアコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#iCoRP%20%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A2%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#iU%20%E6%83%85%E5%A0%B1%E7%B5%8C%E5%96%B6%E3%82%A4%E3%83%8E%E3%83%99%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%82%E9%96%80%E8%81%B7%E5%A4%A7%E5%AD%A6> ;
+  k:genre "企画・アイデア"@ja ;
+  k:field "その他"@ja ;
+  k:deadline "2027-01-05"^^xsd:date ;
+  k:deadlineNote "23:59まで（予定）"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "AIは使っても使わなくてもよい。対象は18〜39歳"@ja ;
+  k:edition "第1回"@ja ;
+  k:disclosure "記載を確認できず"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://contest.icorp.i-u.ac.jp/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a041> a k:Koubo ;
+  rdfs:label "サイバーエージェント縦型アワード 2027"@ja ;
+  schema:name "サイバーエージェント縦型アワード"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%B5%E3%82%A4%E3%83%90%E3%83%BC%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E7%B8%A6%E5%9E%8B%E3%82%A2%E3%83%AF%E3%83%BC%E3%83%89> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%20%E3%83%95%E3%82%A3%E3%83%AB%E3%83%A0%E3%83%95%E3%82%A7%E3%82%B9%E3%83%86%E3%82%A3%E3%83%90%E3%83%AB%20%26%20%E3%82%A2%E3%82%B8%E3%82%A2> ;
+  k:genre "映像"@ja ;
+  k:field "映像"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページにAI利用の規定が見当たらない"@ja ;
+  k:edition "2027"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://shortshorts.org/content/home/18763/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a042> a k:Koubo ;
+  rdfs:label "シナリオS1グランプリ 第52回"@ja ;
+  schema:name "シナリオS1グランプリ"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AAS1%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AA> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E3%83%BB%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC> ;
+  k:genre "脚本"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-02-18"^^xsd:date ;
+  k:deadlineNote "20:30必着"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページにAIの記載が見当たらない"@ja ;
+  k:edition "第52回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.scenario.co.jp/s1/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a043> a k:Koubo ;
+  rdfs:label "約束（プロミス）エッセー大賞 第31回"@ja ;
+  schema:name "約束（プロミス）エッセー大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E7%B4%84%E6%9D%9F%EF%BC%88%E3%83%97%E3%83%AD%E3%83%9F%E3%82%B9%EF%BC%89%E3%82%A8%E3%83%83%E3%82%BB%E3%83%BC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E7%94%A3%E7%B5%8C%E6%96%B0%E8%81%9E%E7%A4%BE> ;
+  k:genre "エッセイ"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-01-12"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・メールは24:00まで"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIによる文章の自動生成・加工・修正を禁止"@ja ;
+  k:edition "第31回"@ja ;
+  dct:source <https://www.promise-essay.com/outline.html> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a044> a k:Koubo ;
+  rdfs:label "高校生エッセイコンテスト 第2回"@ja ;
+  schema:name "高校生エッセイコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E9%AB%98%E6%A0%A1%E7%94%9F%E3%82%A8%E3%83%83%E3%82%BB%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%96%B0%E6%BD%9F%E5%8C%BB%E7%99%82%E7%A6%8F%E7%A5%89%E5%A4%A7%E5%AD%A6> ;
+  k:genre "エッセイ"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-02-26"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "AIは参考利用にとどめる。文章そのものを作らせるのは不可。締切日は公募サイトで確認"@ja ;
+  k:edition "第2回"@ja ;
+  k:disclosure "記載を確認できず"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.nuhw.ac.jp/essay_compe/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a045> a k:Koubo ;
+  rdfs:label "「旅と平和」エッセイ大賞 第22回"@ja ;
+  schema:name "「旅と平和」エッセイ大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E6%97%85%E3%81%A8%E5%B9%B3%E5%92%8C%E3%80%8D%E3%82%A8%E3%83%83%E3%82%BB%E3%82%A4%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%83%94%E3%83%BC%E3%82%B9%E3%83%9C%E3%83%BC%E3%83%88> ;
+  k:genre "エッセイ"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページにAIの記載が見当たらない。対象は35歳未満"@ja ;
+  k:edition "第22回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://peaceboat.org/55426.html> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a046> a k:Koubo ;
+  rdfs:label "LODチャレンジ 2026"@ja ;
+  schema:name "LODチャレンジ"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#LOD%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#LOD%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> ;
+  k:genre "データ・アプリ"@ja ;
+  k:field "その他"@ja ;
+  k:deadline "2027-01-11"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "作品募集要項のページにAIの記載が見当たらない"@ja ;
+  k:edition "2026"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://2026.lodc.jp/entry.html> ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:checkedBy "公式"@ja ;
+  rdfs:seeAlso <https://hidetohiranuma.github.io/ai-rules-lod/call/c005> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a047> a k:Koubo ;
+  rdfs:label "川柳コンクール「渋せん」 第8回"@ja ;
+  schema:name "川柳コンクール「渋せん」"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%B7%9D%E6%9F%B3%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%BC%E3%83%AB%E3%80%8C%E6%B8%8B%E3%81%9B%E3%82%93%E3%80%8D> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E7%B1%B3%E5%B1%8B> ;
+  k:genre "川柳"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集要項と応募上の注意にAIの記載が見当たらない"@ja ;
+  k:edition "第8回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://nagomi-yoneya.co.jp/shibusen/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a048> a k:Koubo ;
+  rdfs:label "愛ラブおかやま川柳 第10回"@ja ;
+  schema:name "愛ラブおかやま川柳"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%84%9B%E3%83%A9%E3%83%96%E3%81%8A%E3%81%8B%E3%82%84%E3%81%BE%E5%B7%9D%E6%9F%B3> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%B2%A1%E5%B1%B1%E5%B8%82%E6%B0%91%E3%81%AE%E6%97%A5%E5%AE%9F%E8%A1%8C%E5%A7%94%E5%93%A1%E4%BC%9A> ;
+  k:genre "川柳"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-01-15"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページにAIの記載が見当たらない"@ja ;
+  k:edition "第10回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://okayamashiminnohi.jp/senryu/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a049> a k:Koubo ;
+  rdfs:label "銭湯川柳コンテスト 第17回"@ja ;
+  schema:name "銭湯川柳コンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E9%8A%AD%E6%B9%AF%E5%B7%9D%E6%9F%B3%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B5%B4%E5%A0%B4%E7%B5%84%E5%90%88> , <https://sousaku-note.github.io/koubo-ai/org#%E5%85%A8%E5%9B%BD%E6%B5%B4%E5%A0%B4%E7%B5%84%E5%90%88> ;
+  k:genre "川柳"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-05-31"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページにAIの記載が見当たらない"@ja ;
+  k:edition "第17回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://1010.or.jp/senryu/> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a050> a k:Koubo ;
+  rdfs:label "せめて川柳コンテスト"@ja ;
+  schema:name "せめて川柳コンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%81%9B%E3%82%81%E3%81%A6%E5%B7%9D%E6%9F%B3%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%81%BE%E3%82%8B%E3%81%9B%E3%82%93> ;
+  k:genre "川柳"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-01-16"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページと利用規約にAI利用の規定が見当たらない"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://marusenryu.com/contest/502> ;
+  k:checkedOn "2026-12-20"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a051> a k:Koubo ;
+  rdfs:label "小説現代長編新人賞 第22回"@ja ;
+  schema:name "小説現代長編新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E8%AA%AC%E7%8F%BE%E4%BB%A3%E9%95%B7%E7%B7%A8%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E8%AC%9B%E8%AB%87%E7%A4%BE> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-05-31"^^xsd:date ;
+  k:deadlineNote "当日24時まで（Web応募のみ）"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "相談・調査・校正など補助的な利用は可。本文の自動生成は禁止"@ja ;
+  k:edition "第22回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "原稿の頭紙のAI利用の項目"@ja ;
+  k:record "保存が必要"@ja ;
+  dct:source <https://tree-novel.com/works/episode/b140791e9bed8b449263389debbfeda6.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a052> a k:Koubo ;
+  rdfs:label "角川文庫キャラクター小説大賞 第13回"@ja ;
+  schema:name "角川文庫キャラクター小説大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E6%96%87%E5%BA%AB%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-05-07"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "誤字の確認・表現の調整・アイデア出しに限る。本文や構成の主要部分をAIが作った作品は対象外"@ja ;
+  k:edition "第13回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォームの備考欄（カクヨム応募は作品説明）"@ja ;
+  k:record "保存が必要"@ja ;
+  dct:source <https://kadobun.jp/awards/character-novels/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a053> a k:Koubo ;
+  rdfs:label "星海社FICTIONS新人賞"@ja ;
+  schema:name "星海社FICTIONS新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%98%9F%E6%B5%B7%E7%A4%BEFICTIONS%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%98%9F%E6%B5%B7%E7%A4%BE> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-04-05"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "AIを使った場合は使い方を原稿に書く。第三者の権利を侵すおそれがあれば選考外"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募原稿"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://sai-zen-sen.jp/publications/award/new_face_award.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a054> a k:Koubo ;
+  rdfs:label "小学館ライトノベル大賞 第22回"@ja ;
+  schema:name "小学館ライトノベル大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E5%AD%A6%E9%A4%A8%E3%83%A9%E3%82%A4%E3%83%88%E3%83%8E%E3%83%99%E3%83%AB%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%B0%8F%E5%AD%A6%E9%A4%A8> ;
+  k:genre "ライトノベル"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-09-30"^^xsd:date ;
+  k:deadlineNote "23:59まで（Web投稿のみ）"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "校正・表現の調整・アイデア出しなどの補助に限る。プロットの核や本文をAIが作った作品は対象外"@ja ;
+  k:edition "第22回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォームのAI利用状況の欄"@ja ;
+  k:record "保存が必要"@ja ;
+  dct:source <https://gagagabunko.jp/grandprix/index.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a055> a k:Koubo ;
+  rdfs:label "ネット小説大賞 第15回"@ja ;
+  schema:name "ネット小説大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%83%8D%E3%83%83%E3%83%88%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%82%B2%E3%83%BC%E3%83%88> ;
+  k:genre "Web小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-13"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "なろうの区分で「AI直接使用」の作品は応募できない"@ja ;
+  k:edition "第15回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "小説家になろうのAI利用状況の設定"@ja ;
+  k:record "開示を求める場合あり"@ja ;
+  dct:source <https://www.cg-con.com/novel/vol15/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a056> a k:Koubo ;
+  rdfs:label "講談社ラノベ文庫新人賞 第25回"@ja ;
+  schema:name "講談社ラノベ文庫新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E8%AC%9B%E8%AB%87%E7%A4%BE%E3%83%A9%E3%83%8E%E3%83%99%E6%96%87%E5%BA%AB%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E8%AC%9B%E8%AB%87%E7%A4%BE> ;
+  k:genre "ライトノベル"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-05-10"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "本文や構成の主な部分をAIが作った作品は選考外"@ja ;
+  k:edition "第25回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォームの略歴・応募歴の欄"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://lanove.kodansha.co.jp/award/rookie/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a057> a k:Koubo ;
+  rdfs:label "恋愛小説大賞 第20回"@ja ;
+  schema:name "恋愛小説大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%81%8B%E6%84%9B%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A1%E3%83%9D%E3%83%AA%E3%82%B9> ;
+  k:genre "Web小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は参加できない。プロット検討や校正などの補助は除く"@ja ;
+  k:edition "第20回"@ja ;
+  k:disclosure "記載を確認できず"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.alphapolis.co.jp/prize/requirements/258000232> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a058> a k:Koubo ;
+  rdfs:label "「飛ぶ教室」作品募集 第78回"@ja ;
+  schema:name "「飛ぶ教室」作品募集"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E9%A3%9B%E3%81%B6%E6%95%99%E5%AE%A4%E3%80%8D%E4%BD%9C%E5%93%81%E5%8B%9F%E9%9B%86> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%85%89%E6%9D%91%E5%9B%B3%E6%9B%B8%E5%87%BA%E7%89%88> ;
+  k:genre "童話・短編小説"@ja ;
+  k:field "絵本・童話"@ja ;
+  k:deadline "2027-01-27"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集要項のページにAIの記載が見当たらない"@ja ;
+  k:edition "第78回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.mitsumura-tosho.co.jp/notice/tobu> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a059> a k:Koubo ;
+  rdfs:label "福島正実記念SF童話賞 第39回"@ja ;
+  schema:name "福島正実記念SF童話賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E7%A6%8F%E5%B3%B6%E6%AD%A3%E5%AE%9F%E8%A8%98%E5%BF%B5SF%E7%AB%A5%E8%A9%B1%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%89%B5%E4%BD%9C%E9%9B%86%E5%9B%A3%E3%83%97%E3%83%AD%E3%83%9F%E3%83%8D%E3%83%B3%E3%82%B9> , <https://sousaku-note.github.io/koubo-ai/org#%E5%B2%A9%E5%B4%8E%E6%9B%B8%E5%BA%97> ;
+  k:genre "童話"@ja ;
+  k:field "絵本・童話"@ja ;
+  k:deadline "2027-09-30"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集要項のページにAIの記載が見当たらない"@ja ;
+  k:edition "第39回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.iwasakishoten.co.jp/news/n10464.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a060> a k:Koubo ;
+  rdfs:label "原阿佐緒賞 第28回"@ja ;
+  schema:name "原阿佐緒賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%8E%9F%E9%98%BF%E4%BD%90%E7%B7%92%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%AE%AE%E5%9F%8E%E7%9C%8C%E5%A4%A7%E5%92%8C%E7%94%BA> , <https://sousaku-note.github.io/koubo-ai/org#%E5%A4%A7%E5%92%8C%E7%94%BA%E6%95%99%E8%82%B2%E5%A7%94%E5%93%A1%E4%BC%9A> ;
+  k:genre "短歌"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIで作った短歌は応募できない"@ja ;
+  k:edition "第28回"@ja ;
+  dct:source <https://www.town.taiwa.miyagi.jp/kanko_event/event/haraasaosho/4965.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a061> a k:Koubo ;
+  rdfs:label "おウチde俳句大賞 第9回"@ja ;
+  schema:name "おウチde俳句大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%81%8A%E3%82%A6%E3%83%81de%E4%BF%B3%E5%8F%A5%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%9C%9D%E6%97%A5%E5%87%BA%E7%89%88%E7%A4%BE> ;
+  k:genre "俳句"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-02-28"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "注意事項・応募規定・よくある質問にAIの記載が見当たらない"@ja ;
+  k:edition "第9回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://ouchidehaiku.com/contents/1132541> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a062> a k:Koubo ;
+  rdfs:label "エプソンフォトグランプリ 2026-2027"@ja ;
+  schema:name "エプソンフォトグランプリ"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%A8%E3%83%97%E3%82%BD%E3%83%B3%E3%83%95%E3%82%A9%E3%83%88%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AA> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%A8%E3%83%97%E3%82%BD%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-02-15"^^xsd:date ;
+  k:deadlineNote "当日消印・宅配受付有効"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "画像生成AIで作った作品は応募できない"@ja ;
+  k:edition "2026-2027"@ja ;
+  k:record "入賞内定者はオリジナルデータの提出が必要"@ja ;
+  dct:source <https://www.epson.jp/katsuyou/photo/epg/info.htm> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a063> a k:Koubo ;
+  rdfs:label "Canon ID フォトコンテスト 2027"@ja ;
+  schema:name "Canon ID フォトコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#Canon%20ID%20%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%AD%E3%83%A4%E3%83%8E%E3%83%B3%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%82%B8%E3%83%A3%E3%83%91%E3%83%B3> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-01-28"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIで生成した作品は入賞取消または応募無効"@ja ;
+  k:edition "2027"@ja ;
+  k:record "入賞者はRAWか加工前のデータの提出を求められる場合あり"@ja ;
+  dct:source <https://personal.canon.jp/event/photocontest/focus-on-your-creativity-2027> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a064> a k:Koubo ;
+  rdfs:label "美術文化展（デジタル部門） 第86回"@ja ;
+  schema:name "美術文化展（デジタル部門）"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E7%BE%8E%E8%A1%93%E6%96%87%E5%8C%96%E5%B1%95%EF%BC%88%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E9%83%A8%E9%96%80%EF%BC%89> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E7%BE%8E%E8%A1%93%E6%96%87%E5%8C%96%E5%8D%94%E4%BC%9A> ;
+  k:genre "デジタル作品"@ja ;
+  k:field "その他"@ja ;
+  k:deadline "2027-03-06"^^xsd:date ;
+  k:deadlineNote "申込みの締切"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "AI生成作品も出品できる。テーマを込めたプロンプトが必須で協会のガイドラインを守る"@ja ;
+  k:edition "第86回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォーム"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://bibun2.wordpress.com/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a065> a k:Koubo ;
+  rdfs:label "「鉄鋼スラグ製品と海と森」アートコンテスト 第19回"@ja ;
+  schema:name "「鉄鋼スラグ製品と海と森」アートコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E9%89%84%E9%8B%BC%E3%82%B9%E3%83%A9%E3%82%B0%E8%A3%BD%E5%93%81%E3%81%A8%E6%B5%B7%E3%81%A8%E6%A3%AE%E3%80%8D%E3%82%A2%E3%83%BC%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E9%90%B5%E9%8B%BC%E3%82%B9%E3%83%A9%E3%82%B0%E5%8D%94%E4%BC%9A> ;
+  k:genre "絵画・写真"@ja ;
+  k:field "その他"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募要項のページにAIの記載が見当たらない（応募書類は未確認）"@ja ;
+  k:edition "第19回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.slg.jp/art_contest/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a066> a k:Koubo ;
+  rdfs:label "オタク川柳公式キャラクター猫耳コンテスト（にゃこ式部） 第19代目"@ja ;
+  schema:name "オタク川柳公式キャラクター猫耳コンテスト（にゃこ式部）"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AA%E3%82%BF%E3%82%AF%E5%B7%9D%E6%9F%B3%E5%85%AC%E5%BC%8F%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%8C%AB%E8%80%B3%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%EF%BC%88%E3%81%AB%E3%82%83%E3%81%93%E5%BC%8F%E9%83%A8%EF%BC%89> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF> ;
+  k:genre "イラスト"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-01-11"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "キャラクターに生成AIを使う場合はAI部門で応募する。人力部門での使用は受賞取消"@ja ;
+  k:edition "第19代目"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募メールのエントリー部門の欄"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.575.moe/nekomimi/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a067> a k:Koubo ;
+  rdfs:label "八咫烏杯 第十三回"@ja ;
+  schema:name "八咫烏杯"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%85%AB%E5%92%AB%E7%83%8F%E6%9D%AF> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-03-15"^^xsd:date ;
+  k:deadlineNote "郵送は必着・Webは23:59まで"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIで作った作品とAI素材・AI画像を使った作品は選考外"@ja ;
+  k:edition "第十三回"@ja ;
+  dct:source <https://www.harta.jp/articles/000600.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a068> a k:Koubo ;
+  rdfs:label "OUR FEEL漫画賞 第3期"@ja ;
+  schema:name "OUR FEEL漫画賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#OUR%20FEEL%E6%BC%AB%E7%94%BB%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIで作った作品とAI素材・AI画像を使った作品は選考外"@ja ;
+  k:edition "第3期"@ja ;
+  dct:source <https://ourfeel.jp/article/entry/mangasho_2026> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a069> a k:Koubo ;
+  rdfs:label "群馬地区産学官交流会 公式ロゴマーク募集"@ja ;
+  schema:name "群馬地区産学官交流会 公式ロゴマーク募集"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E7%BE%A4%E9%A6%AC%E5%9C%B0%E5%8C%BA%E7%94%A3%E5%AD%A6%E5%AE%98%E4%BA%A4%E6%B5%81%E4%BC%9A%20%E5%85%AC%E5%BC%8F%E3%83%AD%E3%82%B4%E3%83%9E%E3%83%BC%E3%82%AF%E5%8B%9F%E9%9B%86> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E7%BE%A4%E9%A6%AC%E5%9C%B0%E5%8C%BA%E7%94%A3%E5%AD%A6%E5%AE%98%E4%BA%A4%E6%B5%81%E4%BC%9A> ;
+  k:genre "ロゴ"@ja ;
+  k:field "その他"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIを使っていないことが応募の条件"@ja ;
+  dct:source <https://g-sangakukan.or.jp/pages/24?detail=1&b_id=124&r_id=69#block124> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a070> a k:Koubo ;
+  rdfs:label "いっしょに読もう！新聞コンクール 第18回"@ja ;
+  schema:name "いっしょに読もう！新聞コンクール"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%81%84%E3%81%A3%E3%81%97%E3%82%87%E3%81%AB%E8%AA%AD%E3%82%82%E3%81%86%EF%BC%81%E6%96%B0%E8%81%9E%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%BC%E3%83%AB> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E6%96%B0%E8%81%9E%E5%8D%94%E4%BC%9A> ;
+  k:genre "新聞の感想文"@ja ;
+  k:field "詩歌・エッセイ"@ja ;
+  k:deadline "2027-09-07"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIの使用は一切不可。対象は小中高校生"@ja ;
+  k:edition "第18回"@ja ;
+  dct:source <https://nie.jp/month/contest_newspaper/2027/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a071> a k:Koubo ;
+  rdfs:label "カミカゼ賞 2027春"@ja ;
+  schema:name "カミカゼ賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%83%9F%E3%82%AB%E3%82%BC%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%8F%8C%E8%91%89%E7%A4%BE> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-04-30"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募要項と注意事項にAIの記載が見当たらない"@ja ;
+  k:edition "2027春"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a072> a k:Koubo ;
+  rdfs:label "日本漫画家協会賞 第56回"@ja ;
+  schema:name "日本漫画家協会賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%97%A5%E6%9C%AC%E6%BC%AB%E7%94%BB%E5%AE%B6%E5%8D%94%E4%BC%9A%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%97%A5%E6%9C%AC%E6%BC%AB%E7%94%BB%E5%AE%B6%E5%8D%94%E4%BC%9A> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-01-08"^^xsd:date ;
+  k:deadlineNote "必着"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "作品募集のページにAIの記載が見当たらない"@ja ;
+  k:edition "第56回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://nihonmangakakyokai.or.jp/archives/news/jca_award_56> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a073> a k:Koubo ;
+  rdfs:label "小学館新人コミック大賞 第100回"@ja ;
+  schema:name "小学館新人コミック大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E5%AD%A6%E9%A4%A8%E6%96%B0%E4%BA%BA%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%B0%8F%E5%AD%A6%E9%A4%A8> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-03-15"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募の決まりに規定の文言はない。Web投稿ではAIを使ったかを必ず答える"@ja ;
+  k:edition "第100回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "Web投稿フォーム（使用の有無）"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://shincomi.shogakukan.co.jp/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a074> a k:Koubo ;
+  rdfs:label "anan×SHURO新作マンガ賞 第2回"@ja ;
+  schema:name "anan×SHURO新作マンガ賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#anan%C3%97SHURO%E6%96%B0%E4%BD%9C%E3%83%9E%E3%83%B3%E3%82%AC%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%83%9E%E3%82%AC%E3%82%B8%E3%83%B3%E3%83%8F%E3%82%A6%E3%82%B9> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集要項と注意事項にAIの記載が見当たらない"@ja ;
+  k:edition "第2回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://ananweb.jp/categories/entertainment/111084> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a075> a k:Koubo ;
+  rdfs:label "少年ジャンプ＋漫画賞 2026年11-12月期"@ja ;
+  schema:name "少年ジャンプ＋漫画賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%B0%91%E5%B9%B4%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%97%EF%BC%8B%E6%BC%AB%E7%94%BB%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E9%9B%86%E8%8B%B1%E7%A4%BE> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2026-12-31"^^xsd:date ;
+  k:deadlineNote "23:59まで（郵送は消印有効）"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募のきまりと注意事項にAIの記載が見当たらない。締切後は次の期の審査に回る"@ja ;
+  k:edition "2026年11-12月期"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://shonenjumpplus.com/article/jumpplusaward> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a076> a k:Koubo ;
+  rdfs:label "超ラノベGP（超・新人部門）"@ja ;
+  schema:name "超ラノベGP（超・新人部門）"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E8%B6%85%E3%83%A9%E3%83%8E%E3%83%99GP%EF%BC%88%E8%B6%85%E3%83%BB%E6%96%B0%E4%BA%BA%E9%83%A8%E9%96%80%EF%BC%89> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-08-01"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "プロット相談・推敲・誤字チェックなどの補助は可。本文や主要部分をそのまま生成させた作品は対象外"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォームの記入欄（カクヨム応募は作品説明とタグ）"@ja ;
+  k:record "保存が必要"@ja ;
+  dct:source <https://promo.kadokawa.co.jp/lanove_gp/rookie/apply.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a077> a k:Koubo ;
+  rdfs:label "角川ルビー小説大賞"@ja ;
+  schema:name "角川ルビー小説大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E3%83%AB%E3%83%93%E3%83%BC%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "BL小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・Webは23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "AIの文章をそのまま使った作品は対象外。補助で使った場合は目的と範囲を書く"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "あらすじなど"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://promo.kadokawa.co.jp/ruby/award/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a078> a k:Koubo ;
+  rdfs:label "月例賞A-1グランプリ"@ja ;
+  schema:name "月例賞A-1グランプリ"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%9C%88%E4%BE%8B%E8%B3%9EA-1%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AA> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2026-12-31"^^xsd:date ;
+  k:deadlineNote "毎月末日・当日消印有効"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "主にAIで作った作品は対象外。補助で使った場合は目的と範囲を書く"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "要項で確認"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://web-ace.jp/a-1_grandprix/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a079> a k:Koubo ;
+  rdfs:label "少年マガジン新人漫画大賞 第118回"@ja ;
+  schema:name "少年マガジン新人漫画大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%B0%91%E5%B9%B4%E3%83%9E%E3%82%AC%E3%82%B8%E3%83%B3%E6%96%B0%E4%BA%BA%E6%BC%AB%E7%94%BB%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E8%AC%9B%E8%AB%87%E7%A4%BE> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "規定の文言はない。紙原稿ではAIサービスを使ったかを書く"@ja ;
+  k:edition "第118回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "紙原稿の最終ページの裏"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://debut.shonenmagazine.com/awards> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a080> a k:Koubo ;
+  rdfs:label "手塚賞・赤塚賞 第113回・第106回"@ja ;
+  schema:name "手塚賞・赤塚賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%89%8B%E5%A1%9A%E8%B3%9E%E3%83%BB%E8%B5%A4%E5%A1%9A%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E9%9B%86%E8%8B%B1%E7%A4%BE> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・Webは23:59まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募のきまりと注意事項にAIの記載が見当たらない"@ja ;
+  k:edition "第113回・第106回"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.jump-mangasho.com/award/tezuka-akatsuka/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a081> a k:Koubo ;
+  rdfs:label "ポプラ社小説新人賞 第17回"@ja ;
+  schema:name "ポプラ社小説新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%83%9D%E3%83%97%E3%83%A9%E7%A4%BE%E5%B0%8F%E8%AA%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%83%9D%E3%83%97%E3%83%A9%E7%A4%BE> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-06-30"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "構想整理・調査・校正などの補助は可。創作の主体は応募者本人であること"@ja ;
+  k:edition "第17回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "梗概の末尾"@ja ;
+  k:record "開示を求める場合あり"@ja ;
+  dct:source <https://www.poplar.co.jp/award/award1/index.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a082> a k:Koubo ;
+  rdfs:label "集英社ノベル大賞 2027"@ja ;
+  schema:name "集英社ノベル大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E9%9B%86%E8%8B%B1%E7%A4%BE%E3%83%8E%E3%83%99%E3%83%AB%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E9%9B%86%E8%8B%B1%E7%A4%BE> , <https://sousaku-note.github.io/koubo-ai/org#%E4%B8%80%E3%83%84%E6%A9%8B%E6%96%87%E8%8A%B8%E6%95%99%E8%82%B2%E6%8C%AF%E8%88%88%E4%BC%9A> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-10"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集要項のページにAIの記載が見当たらない"@ja ;
+  k:edition "2027"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://orangebunko.shueisha.co.jp/novel-award/outline> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a083> a k:Koubo ;
+  rdfs:label "新潮ミステリー大賞 第14回"@ja ;
+  schema:name "新潮ミステリー大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%96%B0%E6%BD%AE%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%96%B0%E6%BD%AE%E7%A4%BE> ;
+  k:genre "ミステリー小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-03-31"^^xsd:date ;
+  k:deadlineNote "消印有効（受付は1月1日から）"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "生成AIを使った場合は使い方を梗概に書く"@ja ;
+  k:edition "第14回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "梗概の最後"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.shinchosha.co.jp/prizes/mystery/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a084> a k:Koubo ;
+  rdfs:label "文學界新人賞 第133回"@ja ;
+  schema:name "文學界新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%96%87%E5%AD%B8%E7%95%8C%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%96%87%E8%97%9D%E6%98%A5%E7%A7%8B> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-09-30"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・Webは24時まで"@ja ;
+  k:rule k:allowed ;
+  k:ruleNote "AIを使った場合は用途を書く。著作権侵害にあたる使い方は禁止"@ja ;
+  k:edition "第133回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "略歴"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <http://www.bunshun.co.jp/mag/bungakukai/bungakukai_prize.htm> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja ;
+  rdfs:seeAlso <https://hidetohiranuma.github.io/ai-rules-lod/call/c014> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a085> a k:Koubo ;
+  rdfs:label "日本ファンタジーノベル大賞 2028"@ja ;
+  schema:name "日本ファンタジーノベル大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%97%A5%E6%9C%AC%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%E3%83%8E%E3%83%99%E3%83%AB%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E6%96%B0%E6%BD%AE%E6%96%87%E8%8A%B8%E6%8C%AF%E8%88%88%E4%BC%9A> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-06-30"^^xsd:date ;
+  k:deadlineNote "消印有効（受付は6月1日から）"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集要項のページにAIの記載が見当たらない"@ja ;
+  k:edition "2028"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.shinchosha.co.jp/prizes/fantasy/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086> a k:Koubo ;
+  rdfs:label "キャラクター短編小説コンテスト 第72回"@ja ;
+  schema:name "キャラクター短編小説コンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%84%E5%87%BA%E7%89%88> ;
+  k:genre "短編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-04"^^xsd:date ;
+  k:deadlineNote "13:00まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は対象外。プロット作成や校正などの補助は除く"@ja ;
+  k:edition "第72回"@ja ;
+  k:disclosure "記載を確認できず"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2612> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a087> a k:Koubo ;
+  rdfs:label "noicomiマンガシナリオ大賞 第10回"@ja ;
+  schema:name "noicomiマンガシナリオ大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#noicomi%E3%83%9E%E3%83%B3%E3%82%AC%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%84%E5%87%BA%E7%89%88> ;
+  k:genre "マンガシナリオ"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-04"^^xsd:date ;
+  k:deadlineNote "13:00まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は対象外。プロット作成や校正などの補助は除く"@ja ;
+  k:edition "第10回"@ja ;
+  k:disclosure "記載を確認できず"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://novema.jp/contest/starts/noicomi/novema/scenario10> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a088> a k:Koubo ;
+  rdfs:label "今！読みたいBL小説大賞 第2回"@ja ;
+  schema:name "今！読みたいBL小説大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E4%BB%8A%EF%BC%81%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84BL%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%84%E5%87%BA%E7%89%88> ;
+  k:genre "BL小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-02-24"^^xsd:date ;
+  k:deadlineNote "13:00まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は対象外。プロット作成や校正などの補助は除く"@ja ;
+  k:edition "第2回"@ja ;
+  k:disclosure "記載を確認できず"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://novema.jp/contest/beluck/bl-now/02> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a089> a k:Koubo ;
+  rdfs:label "ルヴェリア異世界BL小説大賞"@ja ;
+  schema:name "ルヴェリア異世界BL小説大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%83%AB%E3%83%B4%E3%82%A7%E3%83%AA%E3%82%A2%E7%95%B0%E4%B8%96%E7%95%8CBL%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%84%E5%87%BA%E7%89%88> ;
+  k:genre "BL小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-02-15"^^xsd:date ;
+  k:deadlineNote "13:00まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は対象外。プロット作成や校正などの補助は除く"@ja ;
+  k:disclosure "記載を確認できず"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://novema.jp/contest/beluck/luveria-01> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a090> a k:Koubo ;
+  rdfs:label "執筆応援プロジェクト〜熱〜"@ja ;
+  schema:name "執筆応援プロジェクト〜熱〜"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%9F%B7%E7%AD%86%E5%BF%9C%E6%8F%B4%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%80%9C%E7%86%B1%E3%80%9C> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E3%83%94%E3%82%AF%E3%82%B7%E3%83%96> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "応募要項と注意事項にAIの記載が見当たらない。賞は抽選"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.pixiv.net/novel/contest/heatnovel> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a091> a k:Koubo ;
+  rdfs:label "「白銀の城」イラストコンテスト"@ja ;
+  schema:name "「白銀の城」イラストコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8C%E7%99%BD%E9%8A%80%E3%81%AE%E5%9F%8E%E3%80%8D%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#ELEMENTA%20GAMES> ;
+  k:genre "イラスト"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-01-31"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIで自動生成した画像や文章を一部でも使った作品は選考外"@ja ;
+  k:record "受賞候補者はレイヤー統合前のデータの提出が必要"@ja ;
+  dct:source <https://www.pixiv.net/contest/SilverPalace> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja ;
+  rdfs:seeAlso <https://hidetohiranuma.github.io/ai-rules-lod/call/c012> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a092> a k:Koubo ;
+  rdfs:label "『ゼンレスゾーンゼロ』×『崩壊：スターレイル』コラボ記念イラストコンテスト"@ja ;
+  schema:name "『ゼンレスゾーンゼロ』×『崩壊：スターレイル』コラボ記念イラストコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8E%E3%82%BC%E3%83%B3%E3%83%AC%E3%82%B9%E3%82%BE%E3%83%BC%E3%83%B3%E3%82%BC%E3%83%AD%E3%80%8F%C3%97%E3%80%8E%E5%B4%A9%E5%A3%8A%EF%BC%9A%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%AC%E3%82%A4%E3%83%AB%E3%80%8F%E3%82%B3%E3%83%A9%E3%83%9C%E8%A8%98%E5%BF%B5%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#COGNOSPHERE> ;
+  k:genre "イラスト"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-01-24"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIで自動生成した画像や文章を一部でも使った作品は選考外"@ja ;
+  k:record "受賞候補者はレイヤー統合前のデータの提出が必要"@ja ;
+  dct:source <https://www.pixiv.net/contest/zzzhoukaistarrail> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a093> a k:Koubo ;
+  rdfs:label "『ドールズフロントライン2：エクシリウム』2周年記念イラストコンテスト"@ja ;
+  schema:name "『ドールズフロントライン2：エクシリウム』2周年記念イラストコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8E%E3%83%89%E3%83%BC%E3%83%AB%E3%82%BA%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%83%A9%E3%82%A4%E3%83%B32%EF%BC%9A%E3%82%A8%E3%82%AF%E3%82%B7%E3%83%AA%E3%82%A6%E3%83%A0%E3%80%8F2%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#HaoPlay> ;
+  k:genre "イラスト"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-01-17"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIで自動生成した画像や文章を一部でも使った作品は選考外"@ja ;
+  k:record "受賞候補者はレイヤー分けしたデータの提出が必要"@ja ;
+  dct:source <https://www.pixiv.net/contest/gf7> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a094> a k:Koubo ;
+  rdfs:label "北はりまインフラフォトコンテスト"@ja ;
+  schema:name "北はりまインフラフォトコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%8C%97%E3%81%AF%E3%82%8A%E3%81%BE%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%8C%97%E6%92%AD%E7%A3%A8%E7%9C%8C%E6%B0%91%E5%B1%80%E5%8A%A0%E6%9D%B1%E5%9C%9F%E6%9C%A8%E4%BA%8B%E5%8B%99%E6%89%80> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-02-12"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "AI生成画像と内容を大きく変える加工・合成は不可"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://web.pref.hyogo.lg.jp/nhk09/innfuraphotokonn.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a095> a k:Koubo ;
+  rdfs:label "『牟岐町×美波町』フォトコンテスト 2026"@ja ;
+  schema:name "『牟岐町×美波町』フォトコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%80%8E%E7%89%9F%E5%B2%90%E7%94%BA%C3%97%E7%BE%8E%E6%B3%A2%E7%94%BA%E3%80%8F%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E7%BE%8E%E6%B3%A2%E7%94%BA> , <https://sousaku-note.github.io/koubo-ai/org#%E7%89%9F%E5%B2%90%E7%94%BA> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-01-17"^^xsd:date ;
+  k:deadlineNote "要項で確認"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "AIの記載はない。合成など著しい加工は控えるよう求めている"@ja ;
+  k:edition "2026"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://www.town.minami.lg.jp/docs/5877870.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a096> a k:Koubo ;
+  rdfs:label "きみまちの里フォトコンテスト 2026"@ja ;
+  schema:name "きみまちの里フォトコンテスト"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E3%81%8D%E3%81%BF%E3%81%BE%E3%81%A1%E3%81%AE%E9%87%8C%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#%E8%83%BD%E4%BB%A3%E5%B8%82> ;
+  k:genre "写真"@ja ;
+  k:field "写真"@ja ;
+  k:deadline "2027-01-13"^^xsd:date ;
+  k:deadlineNote "消印有効"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページにAIの記載はない。合成加工は不可。開催要項PDFは未確認"@ja ;
+  k:edition "2026"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "入賞者は原版かデジタルデータの提出が必要"@ja ;
+  dct:source <https://www.city.noshiro.lg.jp/section/futatsui/somu-kikaku/somu-kikaku/25788> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a097> a k:Koubo ;
+  rdfs:label "角川ビーンズ小説大賞 第26回"@ja ;
+  schema:name "角川ビーンズ小説大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E3%83%93%E3%83%BC%E3%83%B3%E3%82%BA%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-05-10"^^xsd:date ;
+  k:deadlineNote "23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "誤字の確認・表現の整え・アイデア出しなどに限る。本文や構成の主要部分をAIが作った作品は対象外"@ja ;
+  k:edition "第26回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "応募フォームの記入欄（カクヨム応募は作品説明）"@ja ;
+  k:record "保存が必要"@ja ;
+  dct:source <https://promo.kadokawa.co.jp/beans/award/26th-award/index.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a098> a k:Koubo ;
+  rdfs:label "小説 野性時代 新人賞 第19回"@ja ;
+  schema:name "小説 野性時代 新人賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E5%B0%8F%E8%AA%AC%20%E9%87%8E%E6%80%A7%E6%99%82%E4%BB%A3%20%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "長編小説"@ja ;
+  k:field "小説・脚本"@ja ;
+  k:deadline "2027-08-27"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・Webは23:59まで"@ja ;
+  k:rule k:assist-only ;
+  k:ruleNote "プロット作成や表現チェックの補助は不可としない"@ja ;
+  k:edition "第19回"@ja ;
+  k:disclosure "必要"@ja ;
+  k:disclosurePlace "原稿本文の末尾"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://kadobun.jp/awards/yaseijidai/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a099> a k:Koubo ;
+  rdfs:label "新コミックエッセイプチ大賞 第23回"@ja ;
+  schema:name "新コミックエッセイプチ大賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%96%B0%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%E3%82%A8%E3%83%83%E3%82%BB%E3%82%A4%E3%83%97%E3%83%81%E5%A4%A7%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "コミックエッセイ"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2027-02-28"^^xsd:date ;
+  k:deadlineNote "郵送は消印有効・Webは23:59まで"@ja ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIで作った作品とAI素材・AI画像を使った作品は選考外"@ja ;
+  k:edition "第23回"@ja ;
+  dct:source <https://www.comic-essay.com/contest/apply.html> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a100> a k:Koubo ;
+  rdfs:label "月刊コミックフラッパー 月例賞"@ja ;
+  schema:name "月刊コミックフラッパー 月例賞"@ja ;
+  k:award <https://sousaku-note.github.io/koubo-ai/award#%E6%9C%88%E5%88%8A%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%E3%83%95%E3%83%A9%E3%83%83%E3%83%91%E3%83%BC%20%E6%9C%88%E4%BE%8B%E8%B3%9E> ;
+  schema:organizer <https://sousaku-note.github.io/koubo-ai/org#KADOKAWA> ;
+  k:genre "漫画"@ja ;
+  k:field "イラスト・漫画"@ja ;
+  k:deadline "2026-12-31"^^xsd:date ;
+  k:deadlineNote "毎月末日23:59まで"@ja ;
+  k:rule k:not-stated ;
+  k:ruleNote "注意事項にAIの記載が見当たらない"@ja ;
+  k:disclosure "不明"@ja ;
+  k:record "記載を確認できず"@ja ;
+  dct:source <https://promo.kadokawa.co.jp/comic-flapper/rookie/> ;
+  k:checkedOn "2026-12-22"^^xsd:date ;
+  k:checkedBy "公式"@ja .
+
+<https://sousaku-note.github.io/koubo-ai/item/a001#past-2023-01-10> a k:RuleSnapshot ;
+  rdfs:label "創元SF短編賞 第14回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E5%89%B5%E5%85%83SF%E7%9F%AD%E7%B7%A8%E8%B3%9E> ;
+  k:edition "第14回"@ja ;
+  k:deadline "2023-01-10"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://www.tsogen.co.jp/award/sfss/14th/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a001#past-2024-01-09> a k:RuleSnapshot ;
+  rdfs:label "創元SF短編賞 第15回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E5%89%B5%E5%85%83SF%E7%9F%AD%E7%B7%A8%E8%B3%9E> ;
+  k:edition "第15回"@ja ;
+  k:deadline "2024-01-09"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://www.tsogen.co.jp/award/sfss/15th/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a001#past-2025-01-14> a k:RuleSnapshot ;
+  rdfs:label "創元SF短編賞 第16回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E5%89%B5%E5%85%83SF%E7%9F%AD%E7%B7%A8%E8%B3%9E> ;
+  k:edition "第16回"@ja ;
+  k:deadline "2025-01-14"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:allowed ;
+  k:ruleNote "ほとんどをAIで生成した作品は1人1作まで。応募原稿の末尾で使い方を申告"@ja ;
+  dct:source <https://www.tsogen.co.jp/award/sfss/16th/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a001#past-2026-01-13> a k:RuleSnapshot ;
+  rdfs:label "創元SF短編賞 第17回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E5%89%B5%E5%85%83SF%E7%9F%AD%E7%B7%A8%E8%B3%9E> ;
+  k:edition "第17回"@ja ;
+  k:deadline "2026-01-13"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:allowed ;
+  k:ruleNote "ほとんどをAIで生成した作品は1人1作まで。梗概の末尾で使い方を申告"@ja ;
+  dct:source <https://www.tsogen.co.jp/award/sfss/17th/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a012#past-2023-01-31> a k:RuleSnapshot ;
+  rdfs:label "カクヨムコンテスト【長編】 第8回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E9%95%B7%E7%B7%A8%E3%80%91> ;
+  k:edition "第8回"@ja ;
+  k:deadline "2023-01-31"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない（カクヨム全体のガイドラインの当時の内容は未確認）"@ja ;
+  dct:source <https://kakuyomu.jp/contests/kakuyomu_web_novel_008/detail> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a012#past-2024-02-01> a k:RuleSnapshot ;
+  rdfs:label "カクヨムコンテスト【長編】 第9回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E9%95%B7%E7%B7%A8%E3%80%91> ;
+  k:edition "第9回"@ja ;
+  k:deadline "2024-02-01"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない（カクヨム全体のガイドラインの当時の内容は未確認）"@ja ;
+  dct:source <https://kakuyomu.jp/contests/kakuyomu_web_novel_009/detail> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a012#past-2025-02-03> a k:RuleSnapshot ;
+  rdfs:label "カクヨムコンテスト【長編】 第10回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E9%95%B7%E7%B7%A8%E3%80%91> ;
+  k:edition "第10回"@ja ;
+  k:deadline "2025-02-03"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない（カクヨム全体のガイドラインの当時の内容は未確認）"@ja ;
+  dct:source <https://kakuyomu.jp/contests/kakuyomu_contest_10/detail> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a012#past-2026-02-02> a k:RuleSnapshot ;
+  rdfs:label "カクヨムコンテスト【長編】 第11回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E9%95%B7%E7%B7%A8%E3%80%91> ;
+  k:edition "第11回"@ja ;
+  k:deadline "2026-02-02"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない（カクヨム全体のガイドラインの当時の内容は未確認）"@ja ;
+  dct:source <https://kakuyomu.jp/contests/kakuyomu_contest_11/detail> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a013#past-2025-02-03> a k:RuleSnapshot ;
+  rdfs:label "カクヨムコンテスト【短編】 第10回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E7%9F%AD%E7%B7%A8%E3%80%91> ;
+  k:edition "第10回"@ja ;
+  k:deadline "2025-02-03"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない（カクヨム全体のガイドラインの当時の内容は未確認）"@ja ;
+  dct:source <https://kakuyomu.jp/contests/kakuyomu_contest_short_10/detail> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a013#past-2026-02-02> a k:RuleSnapshot ;
+  rdfs:label "カクヨムコンテスト【短編】 第11回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AB%E3%82%AF%E3%83%A8%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%E3%80%90%E7%9F%AD%E7%B7%A8%E3%80%91> ;
+  k:edition "第11回"@ja ;
+  k:deadline "2026-02-02"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない（カクヨム全体のガイドラインの当時の内容は未確認）"@ja ;
+  dct:source <https://kakuyomu.jp/contests/kakuyomu_contest_short_11/detail> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a019#past-2024-02-29> a k:RuleSnapshot ;
+  rdfs:label "書店員が選ぶ絵本新人賞 2024のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E6%9B%B8%E5%BA%97%E5%93%A1%E3%81%8C%E9%81%B8%E3%81%B6%E7%B5%B5%E6%9C%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  k:edition "2024"@ja ;
+  k:deadline "2024-02-29"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIを利用した作品は応募不可（公募サイトの要約による）"@ja ;
+  dct:source <https://compe.japandesign.ne.jp/ehon-yomiuri-shinjin-2024/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a019#past-2025-03-02> a k:RuleSnapshot ;
+  rdfs:label "書店員が選ぶ絵本新人賞 2025のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E6%9B%B8%E5%BA%97%E5%93%A1%E3%81%8C%E9%81%B8%E3%81%B6%E7%B5%B5%E6%9C%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  k:edition "2025"@ja ;
+  k:deadline "2025-03-02"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIを利用した作品は応募不可（公募サイトの要約による）"@ja ;
+  dct:source <https://compe.japandesign.ne.jp/ehon-yomiuri-shinjin-2025/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a019#past-2026-03-01> a k:RuleSnapshot ;
+  rdfs:label "書店員が選ぶ絵本新人賞 2026のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E6%9B%B8%E5%BA%97%E5%93%A1%E3%81%8C%E9%81%B8%E3%81%B6%E7%B5%B5%E6%9C%AC%E6%96%B0%E4%BA%BA%E8%B3%9E> ;
+  k:edition "2026"@ja ;
+  k:deadline "2026-03-01"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:prohibited ;
+  k:ruleNote "生成AIを利用した作品は応募不可（公募サイトの要約による）"@ja ;
+  dct:source <https://compe.japandesign.ne.jp/ehon-yomiuri-shinjin-2026/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a020#past-2024-01-15> a k:RuleSnapshot ;
+  rdfs:label "JPS展 第49回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#JPS%E5%B1%95> ;
+  k:edition "第49回"@ja ;
+  k:deadline "2024-01-15"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:assist-only ;
+  k:ruleNote "画像生成AIなどで加工・合成した作品も素材のすべてが本人の撮影であること"@ja ;
+  dct:source <https://www.jps.gr.jp/2024jpsten_oubo/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a020#past-2025-01-10> a k:RuleSnapshot ;
+  rdfs:label "JPS展 第50回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#JPS%E5%B1%95> ;
+  k:edition "第50回"@ja ;
+  k:deadline "2025-01-10"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:prohibited ;
+  k:ruleNote "画像生成AIを使った作品は受け付けない"@ja ;
+  dct:source <https://www.jps.gr.jp/2025jpsten_oubo/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a020#past-2026-01-13> a k:RuleSnapshot ;
+  rdfs:label "JPS展 第51回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#JPS%E5%B1%95> ;
+  k:edition "第51回"@ja ;
+  k:deadline "2026-01-13"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:prohibited ;
+  k:ruleNote "画像生成AIを使った作品は受け付けない"@ja ;
+  dct:source <https://www.jps.gr.jp/2026jpsten_oubo/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a035#past-2026-02-24> a k:RuleSnapshot ;
+  rdfs:label "マンガノ大賞 第3回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%83%9E%E3%83%B3%E3%82%AC%E3%83%8E%E5%A4%A7%E8%B3%9E> ;
+  k:edition "第3回"@ja ;
+  k:deadline "2026-02-24"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "募集のページと応募規約にAIの記載が見当たらない"@ja ;
+  dct:source <https://manga-no.com/mangano_award_3rd> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a038#past-2026-01-01> a k:RuleSnapshot ;
+  rdfs:label "SDGs「誰ひとり取り残さない」コンテスト（AI部門） 第6回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#SDGs%E3%80%8C%E8%AA%B0%E3%81%B2%E3%81%A8%E3%82%8A%E5%8F%96%E3%82%8A%E6%AE%8B%E3%81%95%E3%81%AA%E3%81%84%E3%80%8D%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88%EF%BC%88AI%E9%83%A8%E9%96%80%EF%BC%89> ;
+  k:edition "第6回"@ja ;
+  k:deadline "2026-01-01"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:allowed ;
+  k:ruleNote "AIを主な道具として使った作品が対象"@ja ;
+  dct:source <https://nogezaka-glocal.com/sdg6/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a046#past-2024-10-14> a k:RuleSnapshot ;
+  rdfs:label "LODチャレンジ 2024のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#LOD%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8> ;
+  k:edition "2024"@ja ;
+  k:deadline "2024-10-14"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://2024.lodc.jp/entry.html> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a046#past-2026-01-25> a k:RuleSnapshot ;
+  rdfs:label "LODチャレンジ 2025のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#LOD%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8> ;
+  k:edition "2025"@ja ;
+  k:deadline "2026-01-25"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://2025.lodc.jp/entry.html> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a055#past-2024-07-31> a k:RuleSnapshot ;
+  rdfs:label "ネット小説大賞 第12回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%83%8D%E3%83%83%E3%83%88%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  k:edition "第12回"@ja ;
+  k:deadline "2024-07-31"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://www.cg-con.com/novel/vol12/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a055#past-2025-07-23> a k:RuleSnapshot ;
+  rdfs:label "ネット小説大賞 第13回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%83%8D%E3%83%83%E3%83%88%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  k:edition "第13回"@ja ;
+  k:deadline "2025-07-23"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://www.cg-con.com/novel/vol13/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a055#past-2026-03-31> a k:RuleSnapshot ;
+  rdfs:label "ネット小説大賞 第14回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%83%8D%E3%83%83%E3%83%88%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  k:edition "第14回"@ja ;
+  k:deadline "2026-03-31"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://www.cg-con.com/novel/vol14/> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a063#past-2025-01-29> a k:RuleSnapshot ;
+  rdfs:label "Canon ID フォトコンテスト 2025のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#Canon%20ID%20%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "2025"@ja ;
+  k:deadline "2025-01-29"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIを利用して生成した作品は対象外"@ja ;
+  dct:source <https://personal.canon.jp/event/photocontest/focus-on-your-creativity> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a063#past-2026-01-23> a k:RuleSnapshot ;
+  rdfs:label "Canon ID フォトコンテスト 2026のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#Canon%20ID%20%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "2026"@ja ;
+  k:deadline "2026-01-23"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:prohibited ;
+  k:ruleNote "AIを利用して生成した作品は対象外"@ja ;
+  dct:source <https://personal.canon.jp/event/photocontest/focus-on-your-creativity-2026> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a072#past-2026-01-09> a k:RuleSnapshot ;
+  rdfs:label "日本漫画家協会賞 第55回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E6%97%A5%E6%9C%AC%E6%BC%AB%E7%94%BB%E5%AE%B6%E5%8D%94%E4%BC%9A%E8%B3%9E> ;
+  k:edition "第55回"@ja ;
+  k:deadline "2026-01-09"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://nihonmangakakyokai.or.jp/archives/news/%e7%ac%ac55%e5%9b%9e%e6%97%a5%e6%9c%ac%e6%bc%ab%e7%94%bb%e5%ae%b6%e5%8d%94%e4%bc%9a%e8%b3%9e-%e4%bd%9c%e5%93%81%e5%8b%9f%e9%9b%86> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086#past-2025-01-06> a k:RuleSnapshot ;
+  rdfs:label "キャラクター短編小説コンテスト 第53回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "第53回"@ja ;
+  k:deadline "2025-01-06"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2412> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086#past-2026-01-05> a k:RuleSnapshot ;
+  rdfs:label "キャラクター短編小説コンテスト 第63回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "第63回"@ja ;
+  k:deadline "2026-01-05"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2512> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086#past-2026-02-27> a k:RuleSnapshot ;
+  rdfs:label "キャラクター短編小説コンテスト 第64回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "第64回"@ja ;
+  k:deadline "2026-02-27"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2601> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086#past-2026-03-31> a k:RuleSnapshot ;
+  rdfs:label "キャラクター短編小説コンテスト 第65回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "第65回"@ja ;
+  k:deadline "2026-03-31"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2603> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086#past-2026-04-30> a k:RuleSnapshot ;
+  rdfs:label "キャラクター短編小説コンテスト 第66回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "第66回"@ja ;
+  k:deadline "2026-04-30"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は対象外。プロット作成や校正などの補助は除く"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2604> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086#past-2026-06-30> a k:RuleSnapshot ;
+  rdfs:label "キャラクター短編小説コンテスト 第67回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "第67回"@ja ;
+  k:deadline "2026-06-30"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は対象外。プロット作成や校正などの補助は除く"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2605> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086#past-2026-07-31> a k:RuleSnapshot ;
+  rdfs:label "キャラクター短編小説コンテスト 第68回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "第68回"@ja ;
+  k:deadline "2026-07-31"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は対象外。プロット作成や校正などの補助は除く"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2607> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a086#past-2026-08-31> a k:RuleSnapshot ;
+  rdfs:label "キャラクター短編小説コンテスト 第69回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E7%9F%AD%E7%B7%A8%E5%B0%8F%E8%AA%AC%E3%82%B3%E3%83%B3%E3%83%86%E3%82%B9%E3%83%88> ;
+  k:edition "第69回"@ja ;
+  k:deadline "2026-08-31"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:assist-only ;
+  k:ruleNote "文章の大部分をAIで作った作品は対象外。プロット作成や校正などの補助は除く"@ja ;
+  dct:source <https://novema.jp/contest/starts/novema-chara-2608> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a087#past-2025-12-01> a k:RuleSnapshot ;
+  rdfs:label "noicomiマンガシナリオ大賞 第9回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#noicomi%E3%83%9E%E3%83%B3%E3%82%AC%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA%E5%A4%A7%E8%B3%9E> ;
+  k:edition "第9回"@ja ;
+  k:deadline "2025-12-01"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://novema.jp/contest/starts/noicomi/novema/scenario09> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a088#past-2026-05-07> a k:RuleSnapshot ;
+  rdfs:label "今！読みたいBL小説大賞 第1回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E4%BB%8A%EF%BC%81%E8%AA%AD%E3%81%BF%E3%81%9F%E3%81%84BL%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  k:edition "第1回"@ja ;
+  k:deadline "2026-05-07"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://novema.jp/contest/beluck/bl-now/01> .
+
+<https://sousaku-note.github.io/koubo-ai/item/a097#past-2026-05-18> a k:RuleSnapshot ;
+  rdfs:label "角川ビーンズ小説大賞 第25回のAIの扱い"@ja ;
+  k:snapshotOf <https://sousaku-note.github.io/koubo-ai/award#%E8%A7%92%E5%B7%9D%E3%83%93%E3%83%BC%E3%83%B3%E3%82%BA%E5%B0%8F%E8%AA%AC%E5%A4%A7%E8%B3%9E> ;
+  k:edition "第25回"@ja ;
+  k:deadline "2026-05-18"^^xsd:date ;
+  k:checkedOn "2026-12-26"^^xsd:date ;
+  k:rule k:not-stated ;
+  k:ruleNote "要項のページにAIの記載が見当たらない"@ja ;
+  dct:source <https://promo.kadokawa.co.jp/beans/award/25th-award/index.html> .

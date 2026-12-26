@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用語｜公募のAIルール一覧</title>
+<style>body{font-family:system-ui,"Yu Gothic UI",sans-serif;line-height:1.7;max-width:860px;margin:0 auto;padding:16px;color:#222;background:#fff}
+nav{font-size:.9rem;border-bottom:1px solid #ccc;padding-bottom:8px}a{color:#0b57a4}h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.6em}
+dl{display:grid;grid-template-columns:8em 1fr;gap:8px 12px}dt{color:#555}dd{margin:0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+.kbn{display:inline-block;border:1.5px solid;border-radius:4px;padding:0 6px;font-size:.85rem;font-weight:bold;white-space:nowrap}
+.allowed{color:#1f6b43}.assist-only{color:#7a5b00}.prohibited{color:#a62f2a}.not-stated{color:#555}
+.small,footer{font-size:.85rem;color:#555}code{font-size:.9em;overflow-wrap:anywhere}:target{background:#fff7d6}
+textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;padding:8px}
+button,select{font:inherit;padding:6px 12px;margin:4px 6px 4px 0}label{display:block;margin:10px 0}.scroll{overflow-x:auto}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+[hidden]{display:none!important}
+td code{white-space:nowrap}
+</style></head><body>
+<nav><a href="index.html">公募のAIルール一覧</a>　<a href="award.html">賞</a>　<a href="org.html">主催者</a>　<a href="vocab.html">用語</a>　<a href="sparql.html">データを検索</a>　<a href="shusai.html">主催者の方へ</a></nav>
+<main><h1>用語</h1>
+<p>データで使っている用語です。名前空間は <code>https://sousaku-note.github.io/koubo-ai/vocab#</code></p>
+<h2 id="aiRule">AIの扱いの4つの区分</h2><table><tr><th>区分</th><th>名前</th><th>意味</th><th>AIルール台帳での近い区分</th></tr><tr id="allowed"><td><span class="kbn allowed">使ってよい</span></td><td><code>allowed</code></td><td>AIの利用を受け付けると書いてある、または使用を前提に申告だけを求めている</td><td><a href="https://hidetohiranuma.github.io/ai-rules-lod/vocab/#L4">L4</a>、<a href="https://hidetohiranuma.github.io/ai-rules-lod/vocab/#L5">L5</a>、<a href="https://hidetohiranuma.github.io/ai-rules-lod/vocab/#L6">L6</a></td></tr><tr id="assist-only"><td><span class="kbn assist-only">補助だけ可</span></td><td><code>assist-only</code></td><td>補助的な利用に触れ、その範囲で申告などを求めている</td><td><a href="https://hidetohiranuma.github.io/ai-rules-lod/vocab/#L2">L2</a>、<a href="https://hidetohiranuma.github.io/ai-rules-lod/vocab/#L3">L3</a></td></tr><tr id="prohibited"><td><span class="kbn prohibited">禁止</span></td><td><code>prohibited</code></td><td>AIの使用、AIを使った作品、またはAIが作った画像や文章を受け付けないと書いてある</td><td><a href="https://hidetohiranuma.github.io/ai-rules-lod/vocab/#L0">L0</a>、<a href="https://hidetohiranuma.github.io/ai-rules-lod/vocab/#L1">L1</a></td></tr><tr id="not-stated"><td><span class="kbn not-stated">記載なし</span></td><td><code>not-stated</code></td><td>AIを使ってよいかの定めが応募要項のページに見当たらない（許可を意味しない）。使ったかどうかを答えさせるだけのものも含む</td><td><a href="https://hidetohiranuma.github.io/ai-rules-lod/vocab/#LN">LN</a></td></tr></table>
+<p class="small">区分の対応は、別の作者による「<a href="https://hidetohiranuma.github.io/ai-rules-lod/">AIルール台帳</a>」（平沼英翔、CC BY 4.0）と組み合わせて使えるように付けたものです。</p>
+<h2>種類</h2><table><tr id="Award"><td><code>Award</code></td><td>賞</td><td>回をまたいで続く賞・コンテスト</td></tr><tr id="Koubo"><td><code>Koubo</code></td><td>公募</td><td>作品の募集1回分</td></tr><tr id="RuleSnapshot"><td><code>RuleSnapshot</code></td><td>過去の規定</td><td>前回までの要項から読み取ったAIの扱い</td></tr></table>
+<h2>項目</h2><table><tr id="rule"><td><code>rule</code></td><td>AIの扱い</td></tr><tr id="ruleNote"><td><code>ruleNote</code></td><td>規定の要点</td></tr><tr id="disclosure"><td><code>disclosure</code></td><td>AIを使ったことの申告</td></tr><tr id="disclosurePlace"><td><code>disclosurePlace</code></td><td>申告の場所</td></tr><tr id="record"><td><code>record</code></td><td>制作記録</td></tr><tr id="award"><td><code>award</code></td><td>対象の賞</td></tr><tr id="deadline"><td><code>deadline</code></td><td>締切日</td></tr><tr id="deadlineNote"><td><code>deadlineNote</code></td><td>締切の条件</td></tr><tr id="edition"><td><code>edition</code></td><td>回</td></tr><tr id="checkedOn"><td><code>checkedOn</code></td><td>確認日</td></tr><tr id="checkedBy"><td><code>checkedBy</code></td><td>確認方法</td></tr><tr id="genre"><td><code>genre</code></td><td>ジャンル</td></tr><tr id="field"><td><code>field</code></td><td>分野</td></tr><tr id="snapshotOf"><td><code>snapshotOf</code></td><td>過去の規定の対象の賞</td></tr></table>
+</main><footer><p>作成：sousaku-note　利用条件：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>　区分は作成者の読み取りです。応募の前に、必ず要項の原文を確認してください。</p></footer></body></html>
